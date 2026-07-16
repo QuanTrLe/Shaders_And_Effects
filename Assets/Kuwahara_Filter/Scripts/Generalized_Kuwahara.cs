@@ -1,0 +1,57 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Generalized_Kuwahara : MonoBehaviour {
+    public Shader generalizedKuwaharaShader;
+    
+    [Range(1, 20)] // circular kernel radius to use in filter
+    public int kernelSize = 1;
+
+    [Range(0.1f, 10.0f)] // technically std dev in gaussian weight
+    public float gaussianSigma = 5.0f;
+
+    [Range(1, 10)] // multiplication for each sector's weighting in the final color 
+    public int sectorWeightPower = 6;
+    
+    [Range(1, 4)]
+    public int passes = 1;
+
+    private Material kuwaharaMat;
+    
+    void OnEnable() {
+        kuwaharaMat = new Material(generalizedKuwaharaShader); // make a new temp material, sicne this is mainly testing
+        kuwaharaMat.hideFlags = HideFlags.HideAndDontSave;
+    }
+
+    void OnRenderImage(RenderTexture source, RenderTexture destination) {
+        // set all the variables of the shader we've had above from the editor 
+        kuwaharaMat.SetInt("_KernelSize", kernelSize);
+        kuwaharaMat.SetFloat("_GaussianSigma", gaussianSigma);
+        kuwaharaMat.SetInt("_SectorWeightPower", sectorWeightPower);
+
+        // make a new rendertexture for how many passes we will have
+        RenderTexture[] kuwaharaPasses = new RenderTexture[passes];
+
+        for (int i = 0; i < passes; ++i) {
+            kuwaharaPasses[i] = RenderTexture.GetTemporary(source.width, source.height, 0, source.format);
+        }
+
+        Graphics.Blit(source, kuwaharaPasses[0], kuwaharaMat);
+
+        for (int i = 1; i < passes; ++i) {
+            // give the next pass the last pass's info, Blit copies texture
+            Graphics.Blit(kuwaharaPasses[i - 1], kuwaharaPasses[i], kuwaharaMat);
+        }
+
+        Graphics.Blit(kuwaharaPasses[passes - 1], destination);
+        for (int i = 0; i < passes; ++i) {
+            // temporary in case we reuse the texture again 
+            RenderTexture.ReleaseTemporary(kuwaharaPasses[i]);
+        }
+    }
+
+    void OnDisable() {
+        kuwaharaMat = null;
+    }
+}
