@@ -37,6 +37,7 @@ Shader "Hidden/Vignette"
             }
 
             sampler2D _MainTex;
+            float4 _VignetteColor;
 
             float4 fp (v2f i) : SV_Target
             {
