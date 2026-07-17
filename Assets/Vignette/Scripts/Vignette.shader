@@ -4,20 +4,19 @@ Shader "Hidden/Vignette"
     {
         _MainTex ("Texture", 2D) = "white" {}
     }
+
     SubShader
     {
-        // No culling or depth
-        Cull Off ZWrite Off ZTest Always
 
         Pass
         {
             CGPROGRAM
-            #pragma vertex vert
-            #pragma fragment frag
+            #pragma vertex vp
+            #pragma fragment fp
 
             #include "UnityCG.cginc"
 
-            struct appdata
+            struct vertexData
             {
                 float4 vertex : POSITION;
                 float2 uv : TEXCOORD0;
@@ -29,7 +28,7 @@ Shader "Hidden/Vignette"
                 float4 vertex : SV_POSITION;
             };
 
-            v2f vert (appdata v)
+            v2f vp (vertexData v)
             {
                 v2f o;
                 o.vertex = UnityObjectToClipPos(v.vertex);
@@ -39,13 +38,13 @@ Shader "Hidden/Vignette"
 
             sampler2D _MainTex;
 
-            fixed4 frag (v2f i) : SV_Target
+            float4 fp (v2f i) : SV_Target
             {
-                fixed4 col = tex2D(_MainTex, i.uv);
-                // just invert the colors
-                col.rgb = 1 - col.rgb;
+                float4 col = tex2D(_MainTex, i.uv);
+                col.rgb = 1 - col.rgb; // invert colors
                 return col;
             }
+
             ENDCG
         }
     }
