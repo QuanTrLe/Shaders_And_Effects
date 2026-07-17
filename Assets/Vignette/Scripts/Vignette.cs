@@ -4,14 +4,22 @@ using UnityEngine;
 
 public class Vignette : MonoBehaviour
 {
+    public Shader vignetteShader;
+    private Material vignetteMat;
+
     // Start is called before the first frame update
-    void Start()
+    void onEnable()
     {
-        
+        vignetteMat = new Material(vignetteShader);
+        vignetteMat.hideFlags = HideFlags.HideAndDontSave;
     }
 
-    // Update is called once per frame
-    void Update()
+    void onDisable()
+    {
+        vignetteMat = null;   
+    }
+
+    void OnRenderImage()
     {
         
     }
