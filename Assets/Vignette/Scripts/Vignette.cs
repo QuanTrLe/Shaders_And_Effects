@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Numerics;
 using UnityEngine;
 
 public class Vignette : MonoBehaviour
@@ -8,6 +9,7 @@ public class Vignette : MonoBehaviour
     private Material vignetteMat;
 
     public Color vignetteColor = Color.black;
+    public Vector2 vignetteSize = new Vector2(0.0f, 0.0f);
 
     // Start is called before the first frame update
     void OnEnable()
@@ -16,6 +18,7 @@ public class Vignette : MonoBehaviour
         vignetteMat.hideFlags = HideFlags.HideAndDontSave;
 
         vignetteMat.SetVector("_VignetteColor", vignetteColor);
+        vignetteMat.SetVector("_VignetteSize", vignetteSize);
     }
 
     void OnDisable()
