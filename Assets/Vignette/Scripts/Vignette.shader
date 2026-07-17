@@ -40,8 +40,11 @@ Shader "Hidden/Vignette"
 
             float4 fp (v2f i) : SV_Target
             {
+                float2 vignette_dist = i.uv - float2(0.5, 0.5);
+
                 float4 col = tex2D(_MainTex, i.uv);
-                col.rgb = 1 - col.rgb; // invert colors
+                col.rgb = col.rgb * (1 - dot(vignette_dist, vignette_dist)); // invert colors
+
                 return col;
             }
 

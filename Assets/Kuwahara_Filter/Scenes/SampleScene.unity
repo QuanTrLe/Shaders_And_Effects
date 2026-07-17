@@ -484,7 +484,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   kuwaharaShader: {fileID: 4800000, guid: 5f68a790c539a314e8179089e38c4f14, type: 3}
-  kernelSize: 20
+  kernelSize: 15
   sharpness: 8
   hardness: 8
   alpha: 1
@@ -505,7 +505,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   generalizedKuwaharaShader: {fileID: 4800000, guid: 96bda2dc60e6dec4e817feea1201ad31, type: 3}
-  kernelSize: 15
+  kernelSize: 12
   sharpness: 8
   hardness: 8
   zeroCrossing: 0.58
