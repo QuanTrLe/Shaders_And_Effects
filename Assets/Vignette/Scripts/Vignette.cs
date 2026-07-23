@@ -7,7 +7,12 @@ public class Vignette : MonoBehaviour
     public Shader vignette;
     private Material vignetteMat;
 
+    [Range(1.0f, 5.0f)]
     public float vignetteIntensity = 1.0f;
+    
+    [Range(0.0f, 10.0f)]
+    public float vignetteRoundness = 1.0f;
+
     public Color vignetteColor = Color.black;
     public Vector2 vignetteOffset = new Vector2(0.0f, 0.0f);
     public Vector2 vignetteSize = new Vector2(1.0f, 1.0f);
@@ -19,6 +24,7 @@ public class Vignette : MonoBehaviour
         vignetteMat.hideFlags = HideFlags.HideAndDontSave;
 
         vignetteMat.SetFloat("_VignetteIntensity", vignetteIntensity);
+        vignetteMat.SetFloat("_VignetteRoundness", vignetteRoundness);
         vignetteMat.SetVector("_VignetteColor", vignetteColor);
         vignetteMat.SetVector("_VignetteSize", vignetteSize);
         vignetteMat.SetVector("_VignetteOffset", vignetteOffset);
@@ -28,6 +34,7 @@ public class Vignette : MonoBehaviour
     void Update()
     {
         vignetteMat.SetFloat("_VignetteIntensity", vignetteIntensity);
+        vignetteMat.SetFloat("_VignetteRoundness", vignetteRoundness);
         vignetteMat.SetVector("_VignetteColor", vignetteColor);
         vignetteMat.SetVector("_VignetteSize", vignetteSize);
         vignetteMat.SetVector("_VignetteOffset", vignetteOffset);
