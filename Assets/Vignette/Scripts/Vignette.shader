@@ -56,7 +56,7 @@ Shader "Hidden/Vignette"
                 float4 col = tex2D(_MainTex, i.uv);
                 col.rgb = col.rgb * vignette_strength;
 
-                return col;
+                return float4(lerp(_VignetteColor, col.rgb, vignette_strength), 1.0f);
             }
 
             ENDCG

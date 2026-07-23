@@ -314,9 +314,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   vignette: {fileID: 4800000, guid: 9cf09efff7d57824cbf55be0df3060e2, type: 3}
   vignetteIntensity: 1
-  vignetteColor: {r: 0, g: 0, b: 0, a: 1}
+  vignetteColor: {r: 1, g: 0.6509433, b: 0.7828748, a: 1}
   vignetteOffset: {x: 0, y: 0}
-  vignetteSize: {x: 1.5, y: 1.5}
+  vignetteSize: {x: 1, y: 1}
 --- !u!1 &967648687
 GameObject:
   m_ObjectHideFlags: 0
