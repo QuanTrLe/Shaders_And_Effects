@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Numerics;
 using UnityEngine;
 
 public class Vignette : MonoBehaviour
@@ -8,6 +7,7 @@ public class Vignette : MonoBehaviour
     public Shader vignette;
     private Material vignetteMat;
 
+    public float vignetteIntensity = 1.0f;
     public Color vignetteColor = Color.black;
     public Vector2 vignetteSize = new Vector2(0.0f, 0.0f);
 
@@ -17,6 +17,7 @@ public class Vignette : MonoBehaviour
         vignetteMat = new Material(vignette);
         vignetteMat.hideFlags = HideFlags.HideAndDontSave;
 
+        vignetteMat.SetFloat("_VignetteIntensity", vignetteIntensity);
         vignetteMat.SetVector("_VignetteColor", vignetteColor);
         vignetteMat.SetVector("_VignetteSize", vignetteSize);
     }
