@@ -39,13 +39,14 @@ Shader "Hidden/Vignette"
             sampler2D _MainTex;
             
             float _VignetteIntensity;
-            float2 _VignetteSize;
+            float2 _VignetteSize, _VignetteOffset;
             float4 _VignetteColor; 
 
             float4 fp (v2f i) : SV_Target
             {
                 float2 vignette_dist = i.uv - float2(0.5, 0.5);
                 vignette_dist *= _VignetteSize;
+                vignette_dist += _VignetteOffset;
 
                 float3 vignette_strength = (1 - dot(vignette_dist, vignette_dist));
 
