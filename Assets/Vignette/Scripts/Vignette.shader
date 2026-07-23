@@ -46,9 +46,12 @@ Shader "Hidden/Vignette"
             {
                 float2 vignette_dist = i.uv - float2(0.5, 0.5);
                 vignette_dist *= _VignetteSize;
-                vignette_dist += _VignetteOffset;
+                // vignette_dist += 0.5f;
 
-                float3 vignette_strength = (1 - dot(vignette_dist, vignette_dist));
+                // float2 vignette_effect = abs(vignette_dist - (float2(0.5f, 0.5f) + _VignetteOffset)) * _VignetteIntensity;
+                float2 vignette_effect = abs(vignette_dist - _VignetteOffset) * _VignetteIntensity;
+                
+                float3 vignette_strength = (1 - dot(vignette_effect, vignette_effect));
 
                 float4 col = tex2D(_MainTex, i.uv);
                 col.rgb = col.rgb * vignette_strength;

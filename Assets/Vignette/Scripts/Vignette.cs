@@ -24,6 +24,15 @@ public class Vignette : MonoBehaviour
         vignetteMat.SetVector("_VignetteOffset", vignetteOffset);
     }
 
+    // so that we can change vars of the filters while playing and see results real time
+    void Update()
+    {
+        vignetteMat.SetFloat("_VignetteIntensity", vignetteIntensity);
+        vignetteMat.SetVector("_VignetteColor", vignetteColor);
+        vignetteMat.SetVector("_VignetteSize", vignetteSize);
+        vignetteMat.SetVector("_VignetteOffset", vignetteOffset);
+    }
+
     void OnDisable()
     {
         vignetteMat = null;   
