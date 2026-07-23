@@ -45,7 +45,9 @@ Shader "Hidden/Vignette"
             float4 fp (v2f i) : SV_Target
             {
                 float2 vignette_dist = i.uv - float2(0.5, 0.5);
-                float3 vignette_strength = (1 - dot(vignette_dist, vignette_dist)) * 1/_VignetteIntensity;
+                vignette_dist *= _VignetteSize;
+
+                float3 vignette_strength = (1 - dot(vignette_dist, vignette_dist));
 
                 float4 col = tex2D(_MainTex, i.uv);
                 col.rgb = col.rgb * vignette_strength;

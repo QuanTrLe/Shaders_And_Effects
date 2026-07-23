@@ -9,7 +9,7 @@ public class Vignette : MonoBehaviour
 
     public float vignetteIntensity = 1.0f;
     public Color vignetteColor = Color.black;
-    public Vector2 vignetteSize = new Vector2(0.0f, 0.0f);
+    public Vector2 vignetteSize = new Vector2(1.0f, 1.0f);
 
     // Start is called before the first frame update
     void OnEnable()
