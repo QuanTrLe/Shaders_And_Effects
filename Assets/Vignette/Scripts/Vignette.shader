@@ -38,7 +38,7 @@ Shader "Hidden/Vignette"
 
             sampler2D _MainTex;
             
-            float _VignetteIntensity, _VignetteRoundness;
+            float _VignetteIntensity, _VignetteRoundness, _VignetteSmoothness;
             float2 _VignetteSize, _VignetteOffset;
             float4 _VignetteColor; 
 
