@@ -8,17 +8,17 @@ public class Vignette : MonoBehaviour
     private Material vignetteMat;
 
     [Range(1.0f, 5.0f)]
-    public float vignetteIntensity = 1.0f;
+    public float intensity = 1.0f;
     
     [Range(0.0f, 10.0f)]
-    public float vignetteRoundness = 1.0f;
+    public float roundness = 1.0f;
 
     [Range(0.0f, 10.0f)]
-    public float vignetteSmoothness = 1.0f;
+    public float smoothness = 1.0f;
 
-    public Color vignetteColor = Color.black;
-    public Vector2 vignetteOffset = new Vector2(0.0f, 0.0f);
-    public Vector2 vignetteSize = new Vector2(1.0f, 1.0f);
+    public Color color = Color.black;
+    public Vector2 offset = new Vector2(0.0f, 0.0f);
+    public Vector2 size = new Vector2(1.0f, 1.0f);
 
     // Start is called before the first frame update
     void OnEnable()
@@ -26,23 +26,23 @@ public class Vignette : MonoBehaviour
         vignetteMat = new Material(vignette);
         vignetteMat.hideFlags = HideFlags.HideAndDontSave;
 
-        vignetteMat.SetFloat("_VignetteIntensity", vignetteIntensity);
-        vignetteMat.SetFloat("_VignetteRoundness", vignetteRoundness);
-        vignetteMat.SetFloat("_VignetteSmoothness", vignetteSmoothness);
-        vignetteMat.SetVector("_VignetteColor", vignetteColor);
-        vignetteMat.SetVector("_VignetteSize", vignetteSize);
-        vignetteMat.SetVector("_VignetteOffset", vignetteOffset);
+        vignetteMat.SetFloat("_Intensity", intensity);
+        vignetteMat.SetFloat("_Roundness", roundness);
+        vignetteMat.SetFloat("_Smoothness", smoothness);
+        vignetteMat.SetVector("_Color", color);
+        vignetteMat.SetVector("_Size", size);
+        vignetteMat.SetVector("_Offset", offset);
     }
 
     // so that we can change vars of the filters while playing and see results real time
     void Update()
     {
-        vignetteMat.SetFloat("_VignetteIntensity", vignetteIntensity);
-        vignetteMat.SetFloat("_VignetteRoundness", vignetteRoundness);
-        vignetteMat.SetFloat("_VignetteSmoothness", vignetteSmoothness);
-        vignetteMat.SetVector("_VignetteColor", vignetteColor);
-        vignetteMat.SetVector("_VignetteSize", vignetteSize);
-        vignetteMat.SetVector("_VignetteOffset", vignetteOffset);
+        vignetteMat.SetFloat("_Intensity", intensity);
+        vignetteMat.SetFloat("_Roundness", roundness);
+        vignetteMat.SetFloat("_Smoothness", smoothness);
+        vignetteMat.SetVector("_Color", color);
+        vignetteMat.SetVector("_Size", size);
+        vignetteMat.SetVector("_Offset", offset);
     }
 
     void OnDisable()

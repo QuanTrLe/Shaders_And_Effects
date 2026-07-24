@@ -38,26 +38,23 @@ Shader "Hidden/Vignette"
 
             sampler2D _MainTex;
             
-            float _VignetteIntensity, _VignetteRoundness, _VignetteSmoothness;
-            float2 _VignetteSize, _VignetteOffset;
-            float4 _VignetteColor; 
+            float _Intensity, _Roundness, _Smoothness;
+            float2 _Size, _Offset;
+            float4 _Color; 
 
             float4 fp (v2f i) : SV_Target
             {
-                float2 vignette_dist = i.uv - float2(0.5, 0.5);
-                vignette_dist *= _VignetteSize;
-
+                float2 vignette_dist = i.uv - float2(0.5f, 0.5f);
+                vignette_dist *= _Size;
                 vignette_dist += 0.5f;
-                float2 vignette_effect = abs(vignette_dist - (float2(0.5f, 0.5f) + _VignetteOffset)) * _VignetteIntensity;
-                // float2 vignette_effect = abs(vignette_dist - _VignetteOffset) * _VignetteIntensity;
                 
-                float3 vignette_strength = (1 - dot(vignette_effect, vignette_effect));
-                vignette_strength = pow((saturate(vignette_strength)), _VignetteRoundness);
+                float2 vignette_effect = abs(vignette_dist - (float2(0.5f, 0.5f) + _Offset)) * _Intensity;
+                vignette_effect = pow((saturate(vignette_effect)), _Roundness);
+
+                float vignette_strength = pow(saturate(1 - dot(vignette_effect, vignette_effect)), _Smoothness);
 
                 float4 col = tex2D(_MainTex, i.uv);
-                col.rgb = col.rgb * vignette_strength;
-
-                return float4(lerp(_VignetteColor, col.rgb, vignette_strength), 1.0f);
+                return float4(lerp(_Color, col.rgb, vignette_strength), 1.0f);
             }
 
             ENDCG
