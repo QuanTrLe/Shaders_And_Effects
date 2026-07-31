@@ -37,20 +37,21 @@ Shader "Hidden/Chromatic_Abberation"
             }
 
             sampler2D _MainTex;
+            float4 _MainTex_TexelSize;
+
             float2 _RedOffset, _GreenOffset, _BlueOffset;
 
             float4 fp (v2f i) : SV_Target
             {
                 float2 red_uv, green_uv, blue_uv;
-                red_uv = i.uv + _RedOffset;
-                green_uv = i.uv + _GreenOffset;
-                blue_uv = i.uv + _BlueOffset;
+                red_uv = i.uv + _RedOffset * _MainTex_TexelSize.xy;
+                green_uv = i.uv + _GreenOffset * _MainTex_TexelSize.xy;
+                blue_uv = i.uv + _BlueOffset * _MainTex_TexelSize.xy;
 
-                float4 col;
+                float4 col = 1.0f;
                 col.r = tex2D(_MainTex, red_uv).r;
                 col.g = tex2D(_MainTex, green_uv).g;
                 col.b = tex2D(_MainTex, blue_uv).b;
-                col.a = tex2D(_MainTex, i.uv).a;
 
                 return col;
             }
