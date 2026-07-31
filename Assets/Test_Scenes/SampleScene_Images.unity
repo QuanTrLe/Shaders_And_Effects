@@ -139,7 +139,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!212 &40705256
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -307,7 +307,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!212 &423754377
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -386,9 +386,6 @@ GameObject:
   - component: {fileID: 519420032}
   - component: {fileID: 519420031}
   - component: {fileID: 519420029}
-  - component: {fileID: 519420036}
-  - component: {fileID: 519420035}
-  - component: {fileID: 519420034}
   - component: {fileID: 519420033}
   m_Layer: 0
   m_Name: Main Camera
@@ -480,75 +477,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 519420028}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 92bb0e1381d284149954d077f303f3fe, type: 3}
+  m_Script: {fileID: 11500000, guid: 741fff8e6e7ff9847b2d3e08ff5d63cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  kuwaharaShader: {fileID: 4800000, guid: 5f68a790c539a314e8179089e38c4f14, type: 3}
-  kernelSize: 15
-  sharpness: 8
-  hardness: 8
-  alpha: 1
-  zeroCrossing: 0.58
-  useZeta: 0
-  zeta: 1
-  passes: 1
---- !u!114 &519420034
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 519420028}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 15ede1bfeec5cf246b6b18fb1a6ba371, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  generalizedKuwaharaShader: {fileID: 4800000, guid: 96bda2dc60e6dec4e817feea1201ad31, type: 3}
-  kernelSize: 12
-  sharpness: 8
-  hardness: 8
-  zeroCrossing: 0.58
-  useZeta: 0
-  zeta: 1
-  passes: 1
---- !u!114 &519420035
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 519420028}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b04f5af7c03d3984b983fc7e0873f8b9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  generalizedKuwaharaShader: {fileID: 4800000, guid: 740d76ab227bff3409c196db9d2e2a25, type: 3}
-  kernelSize: 10
-  gaussianSigma: 5
-  sectorWeightPower: 6
-  passes: 1
---- !u!114 &519420036
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 519420028}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c6ffff15a79503a4c8ab17d5f48e6853, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  kuwaharaShader: {fileID: 4800000, guid: eb3252e8ae4825e44ae2f433d70df378, type: 3}
-  kernelSize: 10
-  animateKernelSize: 0
-  minKernelSize: 1
-  sizeAnimationSpeed: 1
-  noiseFrequency: 10
-  animateKernelOrigin: 0
-  passes: 1
+  chromatic: {fileID: 4800000, guid: c2a5ab1c6640e3645bcce8c9e3e8e79d, type: 3}
+  color_offset: {x: 0, y: 0, z: 0}
 --- !u!1 &927486203
 GameObject:
   m_ObjectHideFlags: 0
