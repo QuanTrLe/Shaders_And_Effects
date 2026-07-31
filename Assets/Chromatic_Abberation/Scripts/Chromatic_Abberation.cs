@@ -24,10 +24,12 @@ public class Chromatic_Abberation : MonoBehaviour
     }
 
     // so that we can change vars of the filters while playing and see results real time
-    // void Update()
-    // {
-        
-    // }
+    void Update()
+    {
+        chromaticMat.SetVector("_RedOffset", red_offset);
+        chromaticMat.SetVector("_BlueOffset", blue_offset);
+        chromaticMat.SetVector("_GreenOffset", green_offset);
+    }
 
     void OnDisable()
     {

@@ -229,6 +229,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   chromatic: {fileID: 4800000, guid: c2a5ab1c6640e3645bcce8c9e3e8e79d, type: 3}
+  red_offset: {x: 0, y: 0}
+  green_offset: {x: 0, y: 0}
+  blue_offset: {x: 0, y: 0}
 --- !u!1 &967648687
 GameObject:
   m_ObjectHideFlags: 0
@@ -239,7 +242,6 @@ GameObject:
   m_Component:
   - component: {fileID: 967648689}
   - component: {fileID: 967648688}
-  - component: {fileID: 967648690}
   m_Layer: 0
   m_Name: image_test
   m_TagString: Untagged
@@ -314,19 +316,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &967648690
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 967648687}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 741fff8e6e7ff9847b2d3e08ff5d63cc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  chromatic: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
