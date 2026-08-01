@@ -40,13 +40,15 @@ Shader "Hidden/Chromatic_Abberation"
             float4 _MainTex_TexelSize;
 
             float _Intensity;
+            float2 _FocalOffset;
             float3 _ColorOffset;
 
             float4 fp (v2f i) : SV_Target
             {
                 // see how far the pixel is from center of screen
-                // effect gets stronger at the edges
-                float2 pos = i.uv - 0.5f;
+                float2 position = i.uv - 0.5f; // effect gets stronger at the edges
+                position -= _FocalOffset; // focal length affects the effect
+
 
                 // based on the offset, make new uv for each color channel
                 // use texelsize so that when you adjust the color offset it changes at a reasonable rate
