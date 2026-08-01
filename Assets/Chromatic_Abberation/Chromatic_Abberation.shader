@@ -44,11 +44,18 @@ Shader "Hidden/Chromatic_Abberation"
 
             float4 fp (v2f i) : SV_Target
             {
+                // see how far the pixel is from center of screen
+                // effect gets stronger at the edges
+                float2 pos = i.uv - 0.5f;
+
+                // based on the offset, make new uv for each color channel
+                // use texelsize so that when you adjust the color offset it changes at a reasonable rate
                 float2 red_uv, green_uv, blue_uv;
                 red_uv = i.uv + i.uv * _ColorOffset.x * _MainTex_TexelSize.xy;
                 green_uv = i.uv + i.uv * _ColorOffset.y * _MainTex_TexelSize.xy;
                 blue_uv = i.uv + i.uv * _ColorOffset.z * _MainTex_TexelSize.xy;
 
+                // get new color from each colors uv mask
                 float4 col = 1.0f;
                 col.r = tex2D(_MainTex, red_uv).r;
                 col.g = tex2D(_MainTex, green_uv).g;
