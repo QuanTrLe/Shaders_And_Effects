@@ -10,6 +10,9 @@ public class Chromatic_Abberation : MonoBehaviour
 
     public Vector3 color_offset = new Vector3(0.0f, 0.0f, 0.0f);
 
+    [Range(0.01f, 5.0f)]
+    public float intensity = 1.0f;
+
     // Start is called before the first frame update
     void OnEnable()
     {

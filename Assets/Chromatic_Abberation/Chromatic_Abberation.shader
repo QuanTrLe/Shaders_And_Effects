@@ -39,6 +39,7 @@ Shader "Hidden/Chromatic_Abberation"
             sampler2D _MainTex;
             float4 _MainTex_TexelSize;
 
+            float _Intensity;
             float3 _ColorOffset;
 
             float4 fp (v2f i) : SV_Target
