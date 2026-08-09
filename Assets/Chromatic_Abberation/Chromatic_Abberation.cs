@@ -12,8 +12,11 @@ public class Chromatic_Abberation : MonoBehaviour
 
     [Range(0.01f, 5.0f)]
     public float intensity = 1.0f; // how strong the effect
+    [Range(0.01f, 5.0f)]
+    public float hardness = 1.0f;
 
     public Vector2 focal_offset = new Vector2(0.0f, 0.0f); // center where everything's clear
+    public Vector2 radius = new Vector2(1.0f, 1.0f);
 
     // Start is called before the first frame update
     void OnEnable()
@@ -23,7 +26,10 @@ public class Chromatic_Abberation : MonoBehaviour
 
         chromaticMat.SetVector("_ColorOffset", color_offset);
         chromaticMat.SetVector("_FocalOffset", focal_offset);
+        chromaticMat.SetVector("_Radius", radius);
+        
         chromaticMat.SetFloat("_Intensity", intensity);
+        chromaticMat.SetFloat("_Hardness", hardness);
     }
 
     // so that we can change vars of the filters while playing and see results real time
@@ -31,7 +37,10 @@ public class Chromatic_Abberation : MonoBehaviour
     {
         chromaticMat.SetVector("_ColorOffset", color_offset);
         chromaticMat.SetVector("_FocalOffset", focal_offset);
+        chromaticMat.SetVector("_Radius", radius);
+
         chromaticMat.SetFloat("_Intensity", intensity);
+        chromaticMat.SetFloat("_Hardness", hardness);
     }
 
     void OnDisable()
