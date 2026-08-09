@@ -13,7 +13,7 @@ public class Chromatic_Abberation : MonoBehaviour
     [Range(0.01f, 5.0f)]
     public float intensity = 1.0f; // how strong the effect
 
-    public Vector2 focalOffset = new Vector2(0.0f, 0.0f); // center where everything's clear
+    public Vector2 focal_offset = new Vector2(0.0f, 0.0f); // center where everything's clear
 
     // Start is called before the first frame update
     void OnEnable()
