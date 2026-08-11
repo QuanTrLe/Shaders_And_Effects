@@ -1,11 +1,15 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Quantization : MonoBehaviour
 {
     [Range(2, 8)]
     public int downscaleRatio = 2;
+
+    private RenderTexture renderTexture;
+    public RawImage image;
 
     // Start is called before the first frame update
     void OnEnable()
@@ -16,15 +20,16 @@ public class Quantization : MonoBehaviour
         Debug.Log(downscaleWidth);
         Debug.Log(downscaleHeight);
 
-        RenderTexture renderTexture = new RenderTexture(downscaleWidth, downscaleHeight, 24);
+        renderTexture = new RenderTexture(downscaleWidth, downscaleHeight, 24);
         renderTexture.filterMode = FilterMode.Point;
+        
         GetComponent<Camera>().targetTexture = renderTexture;
+        image.texture = renderTexture;
     }
 
     // so that we can change vars of the filters while playing and see results real time
     void Update()
     {
-        
     }
 
     void OnDisable()
