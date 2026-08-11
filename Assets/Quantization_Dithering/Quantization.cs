@@ -15,6 +15,10 @@ public class Quantization : MonoBehaviour
 
         Debug.Log(downscaleWidth);
         Debug.Log(downscaleHeight);
+
+        RenderTexture renderTexture = new RenderTexture(downscaleWidth, downscaleHeight, 24);
+        renderTexture.filterMode = FilterMode.Point;
+        GetComponent<Camera>().targetTexture = renderTexture;
     }
 
     // so that we can change vars of the filters while playing and see results real time
