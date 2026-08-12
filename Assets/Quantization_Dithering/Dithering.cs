@@ -36,6 +36,8 @@ public class Dithering : MonoBehaviour
             downscaleTextures[i] = new RenderTexture(resolutionWidth, resolutionHeight, 16);
             downscaleTextures[i].filterMode = FilterMode.Point;
             downscaleTextures[i].Create();
+
+            Debug.Log("Making a render texture with resolution: " + resolutionWidth + " x " + resolutionHeight);
         }
     }
 
@@ -63,12 +65,6 @@ public class Dithering : MonoBehaviour
             }
         }
         Graphics.Blit(downscaleTextures[0], destination);
-
-        // releasing temporaries
-        // for (int i = 0; i < downscaleSteps; ++i)
-        // {
-        //     RenderTexture.ReleaseTemporary(downscaleTextures[i]);
-        // }
     }
 
     void OnDisable()
