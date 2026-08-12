@@ -35,6 +35,7 @@ public class Dithering : MonoBehaviour
 
             downscaleTextures[i] = new RenderTexture(resolutionWidth, resolutionHeight, 16);
             downscaleTextures[i].filterMode = FilterMode.Point;
+            downscaleTextures[i].Create();
         }
     }
 
