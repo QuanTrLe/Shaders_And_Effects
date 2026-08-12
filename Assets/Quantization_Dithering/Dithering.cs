@@ -31,7 +31,7 @@ public class Dithering : MonoBehaviour
         for (int i = 0; i < downscaleSteps; i++)
         {
             resolutionWidth = (int)Mathf.Ceil(resolutionWidth / 2);
-            resolutionHeight = (int)MathF.Ceiling(resolutionHeight / 2);
+            resolutionHeight = (int)Mathf.Ceil(resolutionHeight / 2);
 
             downscaleTextures[i] = new RenderTexture(resolutionWidth, resolutionHeight, 16);
             downscaleTextures[i].filterMode = FilterMode.Point;
@@ -41,6 +41,7 @@ public class Dithering : MonoBehaviour
     // so that we can change vars of the filters while playing and see results real time
     void Update()
     {
+        
     }
 
     void OnDisable()
