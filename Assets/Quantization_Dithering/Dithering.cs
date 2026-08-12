@@ -28,7 +28,7 @@ public class Dithering : MonoBehaviour
         int resolutionWidth = Screen.currentResolution.width;
         int resolutionHeight = Screen.currentResolution.height;
 
-        for (int i = 0; i < downscaleSteps; i++)
+        for (int i = 0; i < downscaleSteps; ++i)
         {
             resolutionWidth = (int)Mathf.Ceil(resolutionWidth / 2);
             resolutionHeight = (int)Mathf.Ceil(resolutionHeight / 2);
@@ -44,13 +44,31 @@ public class Dithering : MonoBehaviour
         
     }
 
-    void OnDisable()
-    {
-        
-    }
-
     void OnRenderImage(RenderTexture source, RenderTexture destination)
     {
-        
+        // downscaling
+        Graphics.Blit(source, downscaleTextures[0]);
+        for (int i = 1; i < downscaleSteps; ++i)
+        {
+            Graphics.Blit(downscaleTextures[i - 1], downscaleTextures[i]);
+        }
+
+        // upscaling
+        for (int i = downscaleSteps; i > 0; --i)
+        {
+            Graphics.Blit(downscaleTextures[i], downscaleTextures[i - 1]);
+        }
+        Graphics.Blit(downscaleTextures[0], destination);
+
+        // releasing temporaries
+        for (int i = 0; i < downscaleSteps; ++i)
+        {
+            RenderTexture.ReleaseTemporary(downscaleTextures[i]);
+        }
+    }
+
+    void OnDisable()
+    {
+        ditheringMat = null;
     }
 }
