@@ -21,7 +21,7 @@ public class Dithering : MonoBehaviour
 
         // get how many textures we have to have for the gpu downscaling
         downscaleSteps = downscaleRatio / 2;
-        Debug.Log("Downscale step amount: " + downscaleSteps);
+        // Debug.Log("Downscale step amount: " + downscaleSteps);
         downscaleTextures = new RenderTexture[downscaleSteps];
 
         // initializing the renderTextures, each half smaller than the size before
@@ -37,7 +37,7 @@ public class Dithering : MonoBehaviour
             downscaleTextures[i].filterMode = FilterMode.Point;
             downscaleTextures[i].Create();
 
-            Debug.Log("Making a render texture with resolution: " + resolutionWidth + " x " + resolutionHeight);
+            // Debug.Log("Making a render texture with resolution: " + resolutionWidth + " x " + resolutionHeight);
         }
     }
 
