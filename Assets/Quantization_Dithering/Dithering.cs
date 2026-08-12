@@ -55,17 +55,20 @@ public class Dithering : MonoBehaviour
         }
 
         // upscaling
-        for (int i = downscaleSteps; i > 0; --i)
+        if (downscaleSteps > 1)
         {
-            Graphics.Blit(downscaleTextures[i], downscaleTextures[i - 1]);
+            for (int i = downscaleSteps - 1; i > 0; --i)
+            {
+                Graphics.Blit(downscaleTextures[i], downscaleTextures[i - 1]);
+            }
         }
         Graphics.Blit(downscaleTextures[0], destination);
 
         // releasing temporaries
-        for (int i = 0; i < downscaleSteps; ++i)
-        {
-            RenderTexture.ReleaseTemporary(downscaleTextures[i]);
-        }
+        // for (int i = 0; i < downscaleSteps; ++i)
+        // {
+        //     RenderTexture.ReleaseTemporary(downscaleTextures[i]);
+        // }
     }
 
     void OnDisable()
