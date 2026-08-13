@@ -53,8 +53,10 @@ Shader "Hidden/Dithering"
                 // getting threshold map position
                 float x = i.uv.x * _ScreenWidth; // position of pixel on screen
                 float y = i.uv.y * _ScreenHeight;
+
                 uint threshold_row = x % n; // position of val in map
                 uint threshold_col = y % n;
+
                 int threshold_value = bayer4[threshold_row * 4 + threshold_col];
 
                 // noise value to add to image
@@ -66,6 +68,7 @@ Shader "Hidden/Dithering"
                 // col.rgb += noise * _NoiseSpread;
                 col.r = i.uv.x;
                 col.g = i.uv.y;
+                col.b = 0;
                 return col;
             }
 
