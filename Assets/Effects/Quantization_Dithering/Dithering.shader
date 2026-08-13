@@ -62,8 +62,10 @@ Shader "Hidden/Dithering"
                 noise -= 0.5f;
 
                 // final color
-                float4 col = 1 - tex2D(_MainTex, i.uv);
+                float4 col = tex2D(_MainTex, i.uv);
                 // col.rgb += noise * _NoiseSpread;
+                col.r = i.uv.x;
+                col.g = i.uv.y;
                 return col;
             }
 

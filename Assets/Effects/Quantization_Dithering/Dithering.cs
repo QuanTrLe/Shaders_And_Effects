@@ -41,6 +41,7 @@ public class Dithering : MonoBehaviour
         }
 
         // setting vars for the shader
+        Debug.Log("Screen Resolution: " + Screen.currentResolution.width + " x " + Screen.currentResolution.height);
         ditheringMat.SetInt("_ScreenWidth", Screen.currentResolution.width);
         ditheringMat.SetInt("_ScreenHeight", Screen.currentResolution.height);
         ditheringMat.SetFloat("_NoiseSpread", noiseSpread);
