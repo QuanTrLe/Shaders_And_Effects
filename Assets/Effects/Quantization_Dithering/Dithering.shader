@@ -41,24 +41,24 @@ Shader "Hidden/Dithering"
             float _NoiseSpread;
 
             int n = 4; // dimensions of the threshold map
-            static const int bayer4[4][4] = {
-                {0, 8, 2, 10},
-                {12, 4, 14, 6},
-                {3, 11, 1, 9},
-                {15, 7, 13, 5}
+            static const int bayer4[4 * 4] = {
+                0, 8, 2, 10,
+                12, 4, 14, 6,
+                3, 11, 1, 9,
+                15, 7, 13, 5
             };
 
             float4 fp (v2f i) : SV_Target
             {
                 // getting threshold map position
-                uint x = i.uv.x * _ScreenWidth; // position of pixel on screen
-                uint y = i.uv.y * _ScreenHeight;
+                float x = i.uv.x * _ScreenWidth; // position of pixel on screen
+                float y = i.uv.y * _ScreenHeight;
                 uint threshold_row = x % n; // position of val in map
                 uint threshold_col = y % n;
-                int threshold_value = bayer4[threshold_row][threshold_col];
+                int threshold_value = bayer4[threshold_row * 4 + threshold_col];
 
                 // noise value to add to image
-                float noise = (float) threshold_value / pow(n, 2);
+                float noise = threshold_value / pow(n, 2);
                 noise -= 0.5f;
 
                 // final color
