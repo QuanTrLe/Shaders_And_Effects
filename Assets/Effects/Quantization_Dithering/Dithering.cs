@@ -7,8 +7,11 @@ public class Dithering : MonoBehaviour
     public Shader dithering;
     private Material ditheringMat;
 
+    public bool downscale = true;
     [Range(2, 8)]
     public int downscaleRatio = 2;
+
+    public float noiseSpread = 0.5f;
 
     private int downscaleSteps;
     private RenderTexture[] downscaleTextures;
@@ -40,32 +43,40 @@ public class Dithering : MonoBehaviour
         // setting vars for the shader
         ditheringMat.SetInt("_ScreenWidth", Screen.currentResolution.width);
         ditheringMat.SetInt("_ScreenHeight", Screen.currentResolution.height);
+        ditheringMat.SetFloat("_NoiseSpread", noiseSpread);
     }
 
     // so that we can change vars of the filters while playing and see results real time
     void Update()
     {
-        
+        ditheringMat.SetFloat("_NoiseSpread", noiseSpread);
     }
 
     void OnRenderImage(RenderTexture source, RenderTexture destination)
     {
-        // downscaling
-        Graphics.Blit(source, downscaleTextures[0]);
-        for (int i = 1; i < downscaleSteps; ++i)
-        {
-            Graphics.Blit(downscaleTextures[i - 1], downscaleTextures[i]);
-        }
+        // dithering itself
+        Graphics.Blit(source, destination, ditheringMat);
 
-        // upscaling
-        if (downscaleSteps > 1)
+        // downscale or not after done dithering
+        if (downscale)
         {
-            for (int i = downscaleSteps - 1; i > 0; --i)
+            // downscaling
+            Graphics.Blit(source, downscaleTextures[0]);
+            for (int i = 1; i < downscaleSteps; ++i)
             {
-                Graphics.Blit(downscaleTextures[i], downscaleTextures[i - 1]);
+                Graphics.Blit(downscaleTextures[i - 1], downscaleTextures[i]);
             }
+
+            // upscaling
+            if (downscaleSteps > 1)
+            {
+                for (int i = downscaleSteps - 1; i > 0; --i)
+                {
+                    Graphics.Blit(downscaleTextures[i], downscaleTextures[i - 1]);
+                }
+            }
+            Graphics.Blit(downscaleTextures[0], destination);   
         }
-        Graphics.Blit(downscaleTextures[0], destination);
     }
 
     void OnDisable()
