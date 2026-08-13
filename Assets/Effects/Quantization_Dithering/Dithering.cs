@@ -55,13 +55,14 @@ public class Dithering : MonoBehaviour
     void OnRenderImage(RenderTexture source, RenderTexture destination)
     {
         // dithering itself
-        Graphics.Blit(source, destination, ditheringMat);
+        RenderTexture ditherPass = RenderTexture.GetTemporary(source.width, source.height, 0, source.format);
+        Graphics.Blit(source, ditherPass, ditheringMat);
 
         // downscale or not after done dithering
         if (downscale)
         {
             // downscaling
-            Graphics.Blit(source, downscaleTextures[0]);
+            Graphics.Blit(ditherPass, downscaleTextures[0]);
             for (int i = 1; i < downscaleSteps; ++i)
             {
                 Graphics.Blit(downscaleTextures[i - 1], downscaleTextures[i]);
@@ -75,8 +76,12 @@ public class Dithering : MonoBehaviour
                     Graphics.Blit(downscaleTextures[i], downscaleTextures[i - 1]);
                 }
             }
-            Graphics.Blit(downscaleTextures[0], destination);   
+            Graphics.Blit(downscaleTextures[0], ditherPass);   
         }
+
+        // transfer everything to destination
+        Graphics.Blit(ditherPass, destination);
+        RenderTexture.ReleaseTemporary(ditherPass);
     }
 
     void OnDisable()
