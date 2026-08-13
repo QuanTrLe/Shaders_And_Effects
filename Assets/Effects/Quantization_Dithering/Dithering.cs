@@ -19,9 +19,8 @@ public class Dithering : MonoBehaviour
         ditheringMat = new Material(dithering);
         ditheringMat.hideFlags = HideFlags.HideAndDontSave;
 
-        // get how many textures we have to have for the gpu downscaling
+        // how many textures we have to have for the gpu downscaling / how many times we do it
         downscaleSteps = downscaleRatio / 2;
-        // Debug.Log("Downscale step amount: " + downscaleSteps);
         downscaleTextures = new RenderTexture[downscaleSteps];
 
         // initializing the renderTextures, each half smaller than the size before
@@ -36,9 +35,11 @@ public class Dithering : MonoBehaviour
             downscaleTextures[i] = new RenderTexture(resolutionWidth, resolutionHeight, 16);
             downscaleTextures[i].filterMode = FilterMode.Point;
             downscaleTextures[i].Create();
-
-            // Debug.Log("Making a render texture with resolution: " + resolutionWidth + " x " + resolutionHeight);
         }
+
+        // setting vars for the shader
+        ditheringMat.SetInt("_ScreenWidth", Screen.currentResolution.width);
+        ditheringMat.SetInt("_ScreenHeight", Screen.currentResolution.height);
     }
 
     // so that we can change vars of the filters while playing and see results real time

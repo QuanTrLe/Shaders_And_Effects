@@ -37,9 +37,25 @@ Shader "Hidden/Dithering"
             }
 
             sampler2D _MainTex;
+            int _ScreenWidth, _ScreenHeight;
+
+            int n = 4; // dimensions of the threshold map
+            static const int bayer4[4 * 4] = {
+                0, 8, 2, 10,
+                12, 4, 14, 6,
+                3, 11, 1, 9,
+                15, 7, 13, 5
+            };
 
             float4 fp (v2f i) : SV_Target
             {
+                // getting threshold map position
+                int x = i.uv.x * _ScreenWidth;
+                int y = i.uv.y * _ScreenHeight;
+                int threshold_x = x % n;
+                int threshold_y = y % n;
+                int threshold_value = bayer4[threshold_x * 4 + threshold_y];
+
                 float4 col = tex2D(_MainTex, i.uv);
                 return col;
             }
