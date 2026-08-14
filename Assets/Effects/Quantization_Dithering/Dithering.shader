@@ -42,7 +42,7 @@ Shader "Hidden/Dithering"
 
             int n = 4; // dimensions of the threshold map
             static const int bayer4[4 * 4] = {
-                0, 8, 2, 10,
+                1, 8, 2, 10,
                 12, 4, 14, 6,
                 3, 11, 1, 9,
                 15, 7, 13, 5
@@ -65,10 +65,7 @@ Shader "Hidden/Dithering"
 
                 // final color
                 float4 col = tex2D(_MainTex, i.uv);
-                // col.rgb += noise * _NoiseSpread;
-                col.r = i.uv.x;
-                col.g = i.uv.y;
-                col.b = 0;
+                col.rgb += noise * _NoiseSpread;
                 return col;
             }
 
