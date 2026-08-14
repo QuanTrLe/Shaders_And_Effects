@@ -42,7 +42,7 @@ Shader "Hidden/Dithering"
 
             int n = 4; // dimensions of the threshold map
             static const int bayer4[4 * 4] = {
-                1, 8, 2, 10,
+                0, 8, 2, 10,
                 12, 4, 14, 6,
                 3, 11, 1, 9,
                 15, 7, 13, 5
