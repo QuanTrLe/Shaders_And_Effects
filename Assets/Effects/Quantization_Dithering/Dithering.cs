@@ -7,13 +7,11 @@ public class Dithering : MonoBehaviour
     public Shader dithering;
     private Material ditheringMat;
 
-    public bool downscale = true;
-    [Range(2, 8)]
-    public int downscaleRatio = 2;
-
     public float noiseSpread = 0.5f;
 
-    private int downscaleSteps;
+    public bool downscale = true;
+    [Range(1, 8)]
+    public int downscaleSteps;
     private RenderTexture[] downscaleTextures;
 
     // Start is called before the first frame update
@@ -22,27 +20,7 @@ public class Dithering : MonoBehaviour
         ditheringMat = new Material(dithering);
         ditheringMat.hideFlags = HideFlags.HideAndDontSave;
 
-        // how many textures we have to have for the gpu downscaling / how many times we do it
-        downscaleSteps = downscaleRatio / 2;
-        downscaleTextures = new RenderTexture[downscaleSteps];
-
-        // initializing the renderTextures, each half smaller than the size before
-        int resolutionWidth = Screen.currentResolution.width;
-        int resolutionHeight = Screen.currentResolution.height;
-
-        for (int i = 0; i < downscaleSteps; ++i)
-        {
-            resolutionWidth = (int)Mathf.Ceil(resolutionWidth / 2);
-            resolutionHeight = (int)Mathf.Ceil(resolutionHeight / 2);
-
-            downscaleTextures[i] = new RenderTexture(resolutionWidth, resolutionHeight, 16);
-            downscaleTextures[i].filterMode = FilterMode.Point;
-            downscaleTextures[i].Create();
-        }
-
         // setting vars for the shader
-        // ditheringMat.SetInt("_ScreenWidth", Screen.currentResolution.width);
-        // ditheringMat.SetInt("_ScreenHeight", Screen.currentResolution.height);
         ditheringMat.SetFloat("_NoiseSpread", noiseSpread);
     }
 
@@ -50,27 +28,42 @@ public class Dithering : MonoBehaviour
     {
         // dithering itself
         RenderTexture ditherPass = RenderTexture.GetTemporary(source.width, source.height, 0, source.format);
-        Graphics.Blit(source, ditherPass, ditheringMat, 1);
+        Graphics.Blit(source, ditherPass, ditheringMat);
 
-        // downscale or not after done dithering
+        // stats for downscaling
+        int width = source.width;
+        int height = source.height;
+        RenderTexture currentSource = source;
+
+        // if we are downscaling
         if (downscale)
         {
-            // downscaling
-            Graphics.Blit(ditherPass, downscaleTextures[0]);
-            for (int i = 1; i < downscaleSteps; ++i)
+            // make render textures and blit over for downscaling, aka gpu downscaling
+            downscaleTextures = new RenderTexture[downscaleSteps];
+
+            for (int i = 0; i < downscaleSteps; ++i)
             {
-                Graphics.Blit(downscaleTextures[i - 1], downscaleTextures[i]);
+                // halve down the size each step
+                width /= 2;
+                height /= 2;
+
+                // make the render texture and blit it over
+                RenderTexture currentTexture = RenderTexture.GetTemporary(width, height, 0, source.format);
+                currentTexture.filterMode = FilterMode.Point;
+                downscaleTextures[i] = currentTexture;
+
+                // Graphics.Blit(currentSource, currentDestination, ditheringMat, 1);
+                Graphics.Blit(currentSource, currentTexture);
+                currentSource = currentTexture;
             }
 
-            // upscaling
-            if (downscaleSteps > 1)
+            Graphics.Blit(currentSource, ditherPass);
+
+            // release all the temp we had
+            for (int i = 0; i < downscaleSteps; ++i)
             {
-                for (int i = downscaleSteps - 1; i > 0; --i)
-                {
-                    Graphics.Blit(downscaleTextures[i], downscaleTextures[i - 1]);
-                }
+                RenderTexture.ReleaseTemporary(downscaleTextures[i]);
             }
-            Graphics.Blit(downscaleTextures[0], ditherPass);   
         }
 
         // transfer everything to destination

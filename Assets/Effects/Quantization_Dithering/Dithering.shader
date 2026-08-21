@@ -7,12 +7,7 @@ Shader "Hidden/Dithering"
 
     SubShader
     {
-
-        Pass
-        {
-            CGPROGRAM
-            #pragma vertex vp
-            #pragma fragment fp
+        CGINCLUDE
             #include "UnityCG.cginc"
 
             struct vertexData
@@ -27,6 +22,10 @@ Shader "Hidden/Dithering"
                 float4 vertex : SV_POSITION;
             };
 
+            sampler2D _MainTex;
+            SamplerState point_clamp_sampler;
+            float4 _MainTex_TexelSize;
+
             v2f vp (vertexData v)
             {
                 v2f o;
@@ -34,9 +33,14 @@ Shader "Hidden/Dithering"
                 o.uv = v.uv;
                 return o;
             }
+        ENDCG
+        
+        Pass
+        {
+            CGPROGRAM
+            #pragma vertex vp
+            #pragma fragment fp
 
-            sampler2D _MainTex;
-            float4 _MainTex_TexelSize;
             float _NoiseSpread;
 
             int n = 2; // dimensions of the threshold map
@@ -68,10 +72,21 @@ Shader "Hidden/Dithering"
 
                 // final color
                 float4 col = tex2D(_MainTex, i.uv);
-                col += noise * _NoiseSpread;
                 return col;
             }
 
+            ENDCG
+        }
+
+        Pass {
+            CGPROGRAM
+            #pragma vertex vp
+            #pragma fragment fp
+
+            fixed4 fp(v2f i) : SV_Target {
+                return tex2D(_MainTex, i.uv);
+            }
+            
             ENDCG
         }
     }
