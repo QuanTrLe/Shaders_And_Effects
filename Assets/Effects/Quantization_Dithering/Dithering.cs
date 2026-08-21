@@ -11,7 +11,7 @@ public class Dithering : MonoBehaviour
     [Range(2, 8)]
     public int downscaleRatio = 2;
 
-    public float noiseSpread = 0.5f;
+    public float noiseSpread = 1.0f;
 
     private int downscaleSteps;
     private RenderTexture[] downscaleTextures;
