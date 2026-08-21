@@ -11,7 +11,7 @@ public class Dithering : MonoBehaviour
     [Range(2, 8)]
     public int downscaleRatio = 2;
 
-    public float noiseSpread = 1.0f;
+    public float noiseSpread = 0.5f;
 
     private int downscaleSteps;
     private RenderTexture[] downscaleTextures;
@@ -41,15 +41,8 @@ public class Dithering : MonoBehaviour
         }
 
         // setting vars for the shader
-        Debug.Log("Screen Resolution: " + Screen.currentResolution.width + " x " + Screen.currentResolution.height);
-        ditheringMat.SetInt("_ScreenWidth", Screen.currentResolution.width);
-        ditheringMat.SetInt("_ScreenHeight", Screen.currentResolution.height);
-        ditheringMat.SetFloat("_NoiseSpread", noiseSpread);
-    }
-
-    // so that we can change vars of the filters while playing and see results real time
-    void Update()
-    {
+        // ditheringMat.SetInt("_ScreenWidth", Screen.currentResolution.width);
+        // ditheringMat.SetInt("_ScreenHeight", Screen.currentResolution.height);
         ditheringMat.SetFloat("_NoiseSpread", noiseSpread);
     }
 
@@ -57,7 +50,7 @@ public class Dithering : MonoBehaviour
     {
         // dithering itself
         RenderTexture ditherPass = RenderTexture.GetTemporary(source.width, source.height, 0, source.format);
-        Graphics.Blit(source, ditherPass, ditheringMat);
+        Graphics.Blit(source, ditherPass, ditheringMat, 1);
 
         // downscale or not after done dithering
         if (downscale)

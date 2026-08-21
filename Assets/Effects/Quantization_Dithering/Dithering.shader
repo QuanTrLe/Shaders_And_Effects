@@ -13,7 +13,6 @@ Shader "Hidden/Dithering"
             CGPROGRAM
             #pragma vertex vp
             #pragma fragment fp
-
             #include "UnityCG.cginc"
 
             struct vertexData
@@ -37,7 +36,7 @@ Shader "Hidden/Dithering"
             }
 
             sampler2D _MainTex;
-            int _ScreenWidth, _ScreenHeight;
+            float4 _MainTex_TexelSize;
             float _NoiseSpread;
 
             int n = 2; // dimensions of the threshold map
@@ -55,8 +54,8 @@ Shader "Hidden/Dithering"
             float4 fp (v2f i) : SV_Target
             {
                 // getting threshold map position
-                int x = i.uv.x * _ScreenWidth; // position of pixel on screen
-                int y = i.uv.y * _ScreenHeight;
+                uint x = i.uv.x * _MainTex_TexelSize.z; // position of pixel on screen
+                uint y = i.uv.y * _MainTex_TexelSize.w;
 
                 uint threshold_row = x % n; // position of val in map
                 uint threshold_col = y % n;
@@ -64,12 +63,12 @@ Shader "Hidden/Dithering"
                 int threshold_value = bayer2[threshold_row][threshold_col];
 
                 // noise value to add to image
-                float noise = threshold_value * 1 / pow(n, 2);
+                float noise = (float)threshold_value * 1 / pow(n, 2);
                 noise -= 0.5f;
 
                 // final color
                 float4 col = tex2D(_MainTex, i.uv);
-                col.rgb += noise;
+                col += noise * _NoiseSpread;
                 return col;
             }
 
