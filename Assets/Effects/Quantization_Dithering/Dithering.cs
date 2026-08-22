@@ -8,6 +8,8 @@ public class Dithering : MonoBehaviour
     private Material ditheringMat;
 
     public float noiseSpread = 0.5f;
+    [Range(0, 1)]
+    public int bayerLevel = 0;
 
     public bool downscale = true;
     [Range(1, 8)]
@@ -19,13 +21,14 @@ public class Dithering : MonoBehaviour
     {
         ditheringMat = new Material(dithering);
         ditheringMat.hideFlags = HideFlags.HideAndDontSave;
-
-        // setting vars for the shader
-        ditheringMat.SetFloat("_NoiseSpread", noiseSpread);
     }
 
     void OnRenderImage(RenderTexture source, RenderTexture destination)
     {
+        // setting vars for the shader
+        ditheringMat.SetFloat("_NoiseSpread", noiseSpread);
+        ditheringMat.SetInt("_BayerLevel", bayerLevel);
+
         // dithering itself
         RenderTexture ditherPass = RenderTexture.GetTemporary(source.width, source.height, 0, source.format);
         Graphics.Blit(source, ditherPass, ditheringMat, 0);

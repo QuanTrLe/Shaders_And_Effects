@@ -43,6 +43,7 @@ Shader "Hidden/Dithering"
             #pragma fragment fp
 
             float _NoiseSpread;
+            int _BayerLevel;
 
             int n = 2; // dimensions of the threshold map
             static const int bayer2[2][2] = {
@@ -70,11 +71,13 @@ Shader "Hidden/Dithering"
                 uint x = i.uv.x * _MainTex_TexelSize.z; // position of pixel on screen
                 uint y = i.uv.y * _MainTex_TexelSize.w;
 
-                float noise = bayer4Value(x, y); // nosie to add to image
+                float noiseValues[2] = {0, 0}; // nosie to add to image
+                noiseValues[0] = bayer2Value(x, y);
+                noiseValues[1] = bayer4Value(x, y);
 
                 // final color
                 float4 col = _MainTex.Sample(point_clamp_sampler, i.uv);
-                float4 output = col + noise * _NoiseSpread;
+                float4 output = col + noise[_BayerLevel] * _NoiseSpread;
                 return output;
             }
 
