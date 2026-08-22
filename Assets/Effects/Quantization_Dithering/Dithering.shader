@@ -22,7 +22,7 @@ Shader "Hidden/Dithering"
                 float4 vertex : SV_POSITION;
             };
 
-            sampler2D _MainTex;
+            Texture2D _MainTex;
             SamplerState point_clamp_sampler;
             float4 _MainTex_TexelSize;
 
@@ -35,6 +35,7 @@ Shader "Hidden/Dithering"
             }
         ENDCG
         
+        // Dithering Pass
         Pass
         {
             CGPROGRAM
@@ -55,36 +56,39 @@ Shader "Hidden/Dithering"
                 {15, 7, 13, 5}
             };
 
+            // helper funcs to get the noise val from pixel pos
+            float bayer2Value(int x, int y) {
+                return (bayer2[x % 2][y % 2] * (1.0f / 4.0f) - 0.5f);
+            }
+            float bayer4Value(int x, int y) {
+                return (bayer4[x % 4][y % 4] * (1.0f / 16.0f) - 0.5f);
+            }
+
             float4 fp (v2f i) : SV_Target
             {
                 // getting threshold map position
                 uint x = i.uv.x * _MainTex_TexelSize.z; // position of pixel on screen
                 uint y = i.uv.y * _MainTex_TexelSize.w;
 
-                uint threshold_row = x % n; // position of val in map
-                uint threshold_col = y % n;
-
-                int threshold_value = bayer2[threshold_row][threshold_col];
-
-                // noise value to add to image
-                float noise = (float)threshold_value * 1 / pow(n, 2);
-                noise -= 0.5f;
+                float noise = bayer4Value(x, y); // nosie to add to image
 
                 // final color
-                float4 col = tex2D(_MainTex, i.uv);
-                return col;
+                float4 col = _MainTex.Sample(point_clamp_sampler, i.uv);
+                float4 output = col + noise * _NoiseSpread;
+                return output;
             }
 
             ENDCG
         }
 
+        // GPU Downscaling Pass
         Pass {
             CGPROGRAM
             #pragma vertex vp
             #pragma fragment fp
 
             fixed4 fp(v2f i) : SV_Target {
-                return tex2D(_MainTex, i.uv);
+                return _MainTex.Sample(point_clamp_sampler, i.uv);
             }
             
             ENDCG

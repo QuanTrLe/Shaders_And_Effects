@@ -28,7 +28,7 @@ public class Dithering : MonoBehaviour
     {
         // dithering itself
         RenderTexture ditherPass = RenderTexture.GetTemporary(source.width, source.height, 0, source.format);
-        Graphics.Blit(source, ditherPass, ditheringMat);
+        Graphics.Blit(source, ditherPass, ditheringMat, 0);
 
         // stats for downscaling
         int width = source.width;
