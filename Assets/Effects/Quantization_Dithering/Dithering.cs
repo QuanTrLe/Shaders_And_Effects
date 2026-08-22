@@ -36,7 +36,7 @@ public class Dithering : MonoBehaviour
         // stats for downscaling
         int width = source.width;
         int height = source.height;
-        RenderTexture currentSource = source;
+        RenderTexture currentSource = ditherPass;
 
         // if we are downscaling
         if (downscale)

@@ -77,7 +77,7 @@ Shader "Hidden/Dithering"
 
                 // final color
                 float4 col = _MainTex.Sample(point_clamp_sampler, i.uv);
-                float4 output = col + noise[_BayerLevel] * _NoiseSpread;
+                float4 output = col + noiseValues[_BayerLevel] * _NoiseSpread;
                 return output;
             }
 
