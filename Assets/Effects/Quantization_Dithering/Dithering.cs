@@ -29,14 +29,10 @@ public class Dithering : MonoBehaviour
         ditheringMat.SetFloat("_NoiseSpread", noiseSpread);
         ditheringMat.SetInt("_BayerLevel", bayerLevel);
 
-        // dithering itself
-        RenderTexture ditherPass = RenderTexture.GetTemporary(source.width, source.height, 0, source.format);
-        Graphics.Blit(source, ditherPass, ditheringMat, 0);
-
         // stats for downscaling
         int width = source.width;
         int height = source.height;
-        RenderTexture currentSource = ditherPass;
+        RenderTexture currentSource = source;
 
         // if we are downscaling
         if (downscale)
@@ -60,14 +56,16 @@ public class Dithering : MonoBehaviour
                 currentSource = currentTexture;
             }
 
-            Graphics.Blit(currentSource, ditherPass);
-
             // release all the temp we had
             for (int i = 0; i < downscaleSteps; ++i)
             {
                 RenderTexture.ReleaseTemporary(downscaleTextures[i]);
             }
         }
+
+        // dithering itself
+        RenderTexture ditherPass = RenderTexture.GetTemporary(source.width, source.height, 0, source.format);
+        Graphics.Blit(currentSource, ditherPass, ditheringMat, 0);
 
         // transfer everything to destination
         Graphics.Blit(ditherPass, destination);
