@@ -45,6 +45,7 @@ Shader "Hidden/Dithering"
             float _NoiseSpread;
             int _BayerLevel;
             int _RedColorRange, _GreenColorRange, _BlueColorRange;
+            int _PaletteSwap;
 
             int n = 2; // dimensions of the threshold map
             static const int bayer2[2][2] = {

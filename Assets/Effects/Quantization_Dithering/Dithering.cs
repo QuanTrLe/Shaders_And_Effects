@@ -20,11 +20,16 @@ public class Dithering : MonoBehaviour
     [Range(2,8)]
     public int blueColorRange = 2;
 
+    // testing with color palette swaps
+    public bool paletteSwap = false;
+    public Color[] paletteColors;
+
     // downscale or not and how many times (steps * 2)
     public bool downscale = true;
     [Range(1, 8)]
     public int downscaleSteps;
     private RenderTexture[] downscaleTextures;
+
 
     // Start is called before the first frame update
     void OnEnable()
@@ -33,14 +38,20 @@ public class Dithering : MonoBehaviour
         ditheringMat.hideFlags = HideFlags.HideAndDontSave;
     }
 
+
     void OnRenderImage(RenderTexture source, RenderTexture destination)
     {
         // setting vars for the shader
         ditheringMat.SetFloat("_NoiseSpread", noiseSpread);
         ditheringMat.SetInt("_BayerLevel", bayerLevel);
+
         ditheringMat.SetInt("_RedColorRange", redColorRange);
         ditheringMat.SetInt("_GreenColorRange", greenColorRange);
         ditheringMat.SetInt("_BlueColorRange", blueColorRange);
+
+        if (paletteSwap) {ditheringMat.SetInt("_PaletteSwap", 1);}
+        else {ditheringMat.SetInt("_PaletteSwap", 0);}
+
 
         // stats for downscaling
         int width = source.width;
@@ -84,6 +95,7 @@ public class Dithering : MonoBehaviour
         Graphics.Blit(ditherPass, destination);
         RenderTexture.ReleaseTemporary(ditherPass);
     }
+
 
     void OnDisable()
     {
