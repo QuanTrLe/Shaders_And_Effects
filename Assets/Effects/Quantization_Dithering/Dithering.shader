@@ -57,6 +57,16 @@ Shader "Hidden/Dithering"
                 {3, 11, 1, 9},
                 {15, 7, 13, 5}
             };
+            static const int bayer8[8][8] = {
+                {0, 32, 8, 40, 2, 34, 10, 42},
+                {48, 16, 56, 24, 50, 18, 58, 26},
+                {12, 44, 4, 36, 14, 46, 6, 38},
+                {60, 28, 52, 20, 62, 30, 54, 22},
+                {3, 35, 11, 43, 1, 33, 9, 41},
+                {51, 19, 59, 27, 49, 17, 57, 25},
+                {15, 47, 7, 39, 13, 45, 5, 37},
+                {63, 31, 55, 23, 61, 29, 53, 21},
+            };
 
             // helper funcs to get the noise val from pixel pos
             float bayer2Value(int x, int y) {
@@ -65,6 +75,9 @@ Shader "Hidden/Dithering"
             float bayer4Value(int x, int y) {
                 return (bayer4[x % 4][y % 4] * (1.0f / 16.0f) - 0.5f);
             }
+            float bayer8Value(int x, int y) {
+                return (bayer8[x % 8][y % 8] * (1.0f / 64.0f) - 0.5f);
+            }
 
             float4 fp (v2f i) : SV_Target
             {
@@ -72,9 +85,10 @@ Shader "Hidden/Dithering"
                 uint x = i.uv.x * _MainTex_TexelSize.z; // position of pixel on screen
                 uint y = i.uv.y * _MainTex_TexelSize.w;
 
-                float noiseValues[2] = {0, 0}; // nosie to add to image
+                float noiseValues[3] = {0, 0, 0}; // nosie to add to image
                 noiseValues[0] = bayer2Value(x, y);
                 noiseValues[1] = bayer4Value(x, y);
+                noiseValues[2] = bayer8Value(x, y);
 
                 // final color
                 float4 col = _MainTex.Sample(point_clamp_sampler, i.uv);

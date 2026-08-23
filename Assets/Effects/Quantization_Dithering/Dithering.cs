@@ -7,10 +7,12 @@ public class Dithering : MonoBehaviour
     public Shader dithering;
     private Material ditheringMat;
 
+    // the spread for the noise and the threshold map size
     public float noiseSpread = 0.5f;
-    [Range(0, 1)]
-    public int bayerLevel = 0;
+    [Range(0, 2)]
+    public int bayerLevel = 1;
 
+    // how many colors in each channel 
     [Range(2,8)]
     public int redColorRange = 2;
     [Range(2,8)]
@@ -18,6 +20,7 @@ public class Dithering : MonoBehaviour
     [Range(2,8)]
     public int blueColorRange = 2;
 
+    // downscale or not and how many times (steps * 2)
     public bool downscale = true;
     [Range(1, 8)]
     public int downscaleSteps;
