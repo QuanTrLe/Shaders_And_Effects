@@ -44,6 +44,7 @@ Shader "Hidden/Dithering"
 
             float _NoiseSpread;
             int _BayerLevel;
+            int _RedColorRange, _GreenColorRange, _BlueColorRange;
 
             int n = 2; // dimensions of the threshold map
             static const int bayer2[2][2] = {
@@ -78,6 +79,11 @@ Shader "Hidden/Dithering"
                 // final color
                 float4 col = _MainTex.Sample(point_clamp_sampler, i.uv);
                 float4 output = col + noiseValues[_BayerLevel] * _NoiseSpread;
+                
+                output.r = floor(output.r * (_RedColorRange - 1) + 0.5) / (_RedColorRange - 1);
+                output.g = floor(output.g * (_GreenColorRange - 1) + 0.5) / (_GreenColorRange - 1);
+                output.b = floor(output.b * (_BlueColorRange - 1) + 0.5) / (_BlueColorRange - 1);
+
                 return output;
             }
 

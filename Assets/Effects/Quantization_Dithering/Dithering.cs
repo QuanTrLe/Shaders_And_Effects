@@ -11,6 +11,13 @@ public class Dithering : MonoBehaviour
     [Range(0, 1)]
     public int bayerLevel = 0;
 
+    [Range(2,8)]
+    public int redColorRange = 2;
+    [Range(2,8)]
+    public int greenColorRange = 2;
+    [Range(2,8)]
+    public int blueColorRange = 2;
+
     public bool downscale = true;
     [Range(1, 8)]
     public int downscaleSteps;
@@ -28,6 +35,9 @@ public class Dithering : MonoBehaviour
         // setting vars for the shader
         ditheringMat.SetFloat("_NoiseSpread", noiseSpread);
         ditheringMat.SetInt("_BayerLevel", bayerLevel);
+        ditheringMat.SetInt("_RedColorRange", redColorRange);
+        ditheringMat.SetInt("_GreenColorRange", greenColorRange);
+        ditheringMat.SetInt("_BlueColorRange", blueColorRange);
 
         // stats for downscaling
         int width = source.width;

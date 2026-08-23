@@ -230,8 +230,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dithering: {fileID: 4800000, guid: 82e266839aa795849898ad18519599bb, type: 3}
   noiseSpread: 0.5
+  bayerLevel: 1
+  redColorRange: 2
+  greenColorRange: 2
+  blueColorRange: 2
   downscale: 1
-  downscaleSteps: 2
+  downscaleSteps: 1
 --- !u!1 &635245437
 GameObject:
   m_ObjectHideFlags: 0
