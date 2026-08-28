@@ -26,28 +26,12 @@ Shader "Hidden/Dithering"
             SamplerState point_clamp_sampler;
             float4 _MainTex_TexelSize;
 
-            v2f vp (vertexData v)
-            {
-                v2f o;
-                o.vertex = UnityObjectToClipPos(v.vertex);
-                o.uv = v.uv;
-                return o;
-            }
-        ENDCG
-        
-        // Dithering Pass
-        Pass
-        {
-            CGPROGRAM
-            #pragma vertex vp
-            #pragma fragment fp
+            // tuning vars for dither effect
+            float _NoiseSpread; // how much to spread the dither
+            int _BayerLevel; // what dither map to use
+            int _RedColorRange, _GreenColorRange, _BlueColorRange; // how many colors each channel
 
-            float _NoiseSpread;
-            int _BayerLevel;
-            int _RedColorRange, _GreenColorRange, _BlueColorRange;
-            int _PaletteSwap;
-
-            int n = 2; // dimensions of the threshold map
+            // the threshold map for each bayer level
             static const int bayer2[2][2] = {
                 {0, 2},
                 {3, 1}
@@ -69,6 +53,7 @@ Shader "Hidden/Dithering"
                 {63, 31, 55, 23, 61, 29, 53, 21},
             };
 
+            // helper funcs to get noise value given pixel screen position
             // helper funcs to get the noise val from pixel pos
             float bayer2Value(int x, int y) {
                 return (bayer2[x % 2][y % 2] * (1.0f / 4.0f) - 0.5f);
@@ -79,6 +64,22 @@ Shader "Hidden/Dithering"
             float bayer8Value(int x, int y) {
                 return (bayer8[x % 8][y % 8] * (1.0f / 64.0f) - 0.5f);
             }
+
+            v2f vp (vertexData v)
+            {
+                v2f o;
+                o.vertex = UnityObjectToClipPos(v.vertex);
+                o.uv = v.uv;
+                return o;
+            }
+        ENDCG
+        
+        // Dithering Pass
+        Pass
+        {
+            CGPROGRAM
+            #pragma vertex vp
+            #pragma fragment fp
 
             float4 fp (v2f i) : SV_Target
             {
@@ -106,17 +107,53 @@ Shader "Hidden/Dithering"
             ENDCG
         }
 
-        // GPU Downscaling Pass
+        // Palette Swapping Dither Pass
         Pass {
             CGPROGRAM
             #pragma vertex vp
             #pragma fragment fp
 
+            float luminance(float3 color) {
+                // numbers are the formula for converting to greyscale, hence dot to transform value to luminence
+                return dot(color, float3(0.299f, 0.587f, 0.114f));
+            }
+
             fixed4 fp(v2f i) : SV_Target {
-                return _MainTex.Sample(point_clamp_sampler, i.uv);
+                // getting dither nosie val
+                uint x = i.uv.x * _MainTex_TexelSize.z;
+                uint y = i.uv.y * _MainTex_TexelSize.w;
+                
+                float noiseValues[3] = {0, 0, 0};
+                noiseValues[0] = bayer2Value(x, y);
+                noiseValues[1] = bayer4Value(x, y);
+                noiseValues[2] = bayer8Value(x, y);
+
+                // the color itself
+                float4 col = _MainTex.Sample(point_clamp_sampler, i.uv);
+                col.rgb = luminance(col.rgb);
+                float4 output = col + noiseValues[_BayerLevel] * _NoiseSpread;
+                
+                output.r = floor(output.r * (_RedColorRange - 1) + 0.5) / (_RedColorRange - 1);
+                output.g = floor(output.g * (_GreenColorRange - 1) + 0.5) / (_GreenColorRange - 1);
+                output.b = floor(output.b * (_BlueColorRange - 1) + 0.5) / (_BlueColorRange - 1);
+
+                return output;
             }
             
             ENDCG
         }
+
+        // GPU Downscaling Pass
+        // Pass {
+        //     CGPROGRAM
+        //     #pragma vertex vp
+        //     #pragma fragment fp
+
+        //     fixed4 fp(v2f i) : SV_Target {
+        //         return _MainTex.Sample(point_clamp_sampler, i.uv);
+        //     }
+            
+        //     ENDCG
+        // }
     }
 }

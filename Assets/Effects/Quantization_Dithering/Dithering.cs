@@ -49,14 +49,11 @@ public class Dithering : MonoBehaviour
         ditheringMat.SetInt("_GreenColorRange", greenColorRange);
         ditheringMat.SetInt("_BlueColorRange", blueColorRange);
 
-        if (paletteSwap) {ditheringMat.SetInt("_PaletteSwap", 1);}
-        else {ditheringMat.SetInt("_PaletteSwap", 0);}
-
-
         // stats for downscaling
         int width = source.width;
         int height = source.height;
         RenderTexture currentSource = source;
+
 
         // if we are downscaling
         if (downscale)
@@ -75,7 +72,7 @@ public class Dithering : MonoBehaviour
                 currentTexture.filterMode = FilterMode.Point;
                 downscaleTextures[i] = currentTexture;
 
-                // Graphics.Blit(currentSource, currentDestination, ditheringMat, 1);
+                // Graphics.Blit(currentSource, currentDestination, ditheringMat, 2);
                 Graphics.Blit(currentSource, currentTexture);
                 currentSource = currentTexture;
             }
@@ -89,7 +86,14 @@ public class Dithering : MonoBehaviour
 
         // dithering itself
         RenderTexture ditherPass = RenderTexture.GetTemporary(source.width, source.height, 0, source.format);
-        Graphics.Blit(currentSource, ditherPass, ditheringMat, 0);
+        if (!paletteSwap)
+        {
+            Graphics.Blit(currentSource, ditherPass, ditheringMat, 0); // normal dithering   
+        }
+        else
+        {
+            Graphics.Blit(currentSource, ditherPass, ditheringMat, 1); // grey scale and dither with color palette   
+        }
 
         // transfer everything to destination
         Graphics.Blit(ditherPass, destination);
