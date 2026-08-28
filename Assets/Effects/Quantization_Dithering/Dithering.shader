@@ -98,6 +98,7 @@ Shader "Hidden/Dithering"
                 output.r = floor(output.r * (_RedColorRange - 1) + 0.5) / (_RedColorRange - 1);
                 output.g = floor(output.g * (_GreenColorRange - 1) + 0.5) / (_GreenColorRange - 1);
                 output.b = floor(output.b * (_BlueColorRange - 1) + 0.5) / (_BlueColorRange - 1);
+                
 
                 return output;
             }
