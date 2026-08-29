@@ -31,6 +31,12 @@ Shader "Hidden/Dithering"
             int _BayerLevel; // what dither map to use
             int _RedColorRange, _GreenColorRange, _BlueColorRange; // how many colors each channel
 
+            // colros to swap for if were doing palette swap
+            float4 _PaletteColors[4] = {
+                {0, 0, 0, 0}, {0, 0, 0, 0},
+                {0, 0, 0, 0}, {0, 0, 0, 0}
+            };
+
             // the threshold map for each bayer level
             static const int bayer2[2][2] = {
                 {0, 2},
@@ -128,7 +134,7 @@ Shader "Hidden/Dithering"
                 noiseValues[1] = bayer4Value(x, y);
                 noiseValues[2] = bayer8Value(x, y);
 
-                // the color itself
+                // the color dithering itself
                 float4 col = _MainTex.Sample(point_clamp_sampler, i.uv);
                 col.rgb = luminance(col.rgb);
                 float4 output = col + noiseValues[_BayerLevel] * _NoiseSpread;
@@ -136,6 +142,13 @@ Shader "Hidden/Dithering"
                 output.r = floor(output.r * (_RedColorRange - 1) + 0.5) / (_RedColorRange - 1);
                 output.g = floor(output.g * (_GreenColorRange - 1) + 0.5) / (_GreenColorRange - 1);
                 output.b = floor(output.b * (_BlueColorRange - 1) + 0.5) / (_BlueColorRange - 1);
+
+                // swapping the colors out based on the greyscale
+                // all the colors should have the same val so ill just be using r channel
+                int paletteColorNumber = _PaletteColors.length;
+                float colorIncrementer = 1.0 / paletteColorNumber;
+
+
 
                 return output;
             }

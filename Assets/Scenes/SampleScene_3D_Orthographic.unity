@@ -231,11 +231,15 @@ MonoBehaviour:
   dithering: {fileID: 4800000, guid: 82e266839aa795849898ad18519599bb, type: 3}
   noiseSpread: 0.5
   bayerLevel: 1
-  redColorRange: 8
-  greenColorRange: 8
-  blueColorRange: 8
+  redColorRange: 4
+  greenColorRange: 4
+  blueColorRange: 4
   paletteSwap: 1
-  paletteColors: []
+  paletteColors:
+  - {r: 1, g: 0.9607843, b: 0.9607843, a: 0}
+  - {r: 0.96862745, g: 0.8392157, b: 0.8156863, a: 0}
+  - {r: 0.8862745, g: 0.7058824, b: 0.7411765, a: 0}
+  - {r: 0.2901961, g: 0.2901961, b: 0.2901961, a: 0}
   downscale: 1
   downscaleSteps: 1
 --- !u!1001 &452978103
@@ -482,7 +486,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 3ae0ed835fe22a54ba04346474f4ea44, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
