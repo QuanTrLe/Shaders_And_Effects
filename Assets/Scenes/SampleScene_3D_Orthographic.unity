@@ -234,7 +234,7 @@ MonoBehaviour:
   redColorRange: 4
   greenColorRange: 4
   blueColorRange: 4
-  paletteSwap: 0
+  paletteSwap: 1
   paletteColors:
   - {r: 0.1254902, g: 0.15294118, b: 0.09803922, a: 0}
   - {r: 0.46666667, g: 0.54901963, b: 0.3882353, a: 0}
