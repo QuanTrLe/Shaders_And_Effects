@@ -145,10 +145,15 @@ Shader "Hidden/Dithering"
 
                 // swapping the colors out based on the greyscale
                 // all the colors should have the same val so ill just be using r channel
-                int paletteColorNumber = _PaletteColors.length;
-                float colorIncrementer = 1.0 / paletteColorNumber;
+                float colorIncrementer = 1.0 /  _PaletteColors.Length;
 
+                int colorChosen = 0;
+                while (output.r > colorIncrementer) {
+                    colorChosen += 1;
+                    output.r -= colorIncrementer;
+                }
 
+                output.rgb = _PaletteColors[colorChosen].rgb;
 
                 return output;
             }
