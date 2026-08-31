@@ -92,8 +92,19 @@ public class Dithering : MonoBehaviour
         }
         else
         {
-            Vector4[] paletteArray = new Vector4[paletteColors.Length]; // have to do this bc no implicit cast between Color and Vec4
-            for (int i = 0; i < paletteColors.Length; ++i) {paletteArray[i] = paletteColors[i];}
+            // have to do this bc no implicit cast between Color and float4
+            Vector4[] paletteArray = new Vector4[8]
+            {
+                new Vector4(-1, -1, -1, -1), new Vector4(-1, -1, -1, -1),
+                new Vector4(-1, -1, -1, -1), new Vector4(-1, -1, -1, -1),
+                new Vector4(-1, -1, -1, -1), new Vector4(-1, -1, -1, -1),
+                new Vector4(-1, -1, -1, -1), new Vector4(-1, -1, -1, -1)
+            }; 
+            // any remaining unset element will be signifier to stop for shader
+            for (int i = 0; i < paletteColors.Length; ++i) 
+            {
+                paletteArray[i] = paletteColors[i];
+            }
 
             ditheringMat.SetVectorArray("_PaletteColors", paletteArray);
             Graphics.Blit(currentSource, ditherPass, ditheringMat, 1); // grey scale and dither with color palette   

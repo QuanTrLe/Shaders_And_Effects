@@ -32,9 +32,12 @@ Shader "Hidden/Dithering"
             int _RedColorRange, _GreenColorRange, _BlueColorRange; // how many colors each channel
 
             // colros to swap for if were doing palette swap
-            float4 _PaletteColors[4] = {
-                {0, 0, 0, 0}, {0, 0, 0, 0},
-                {0, 0, 0, 0}, {0, 0, 0, 0}
+            // -1 to know when we check to see which one hasnt been set when iterating
+            float4 _PaletteColors[8] = {
+                {-1, -1, -1, -1}, {-1, -1, -1, -1},
+                {-1, -1, -1, -1}, {-1, -1, -1, -1},
+                {-1, -1, -1, -1}, {-1, -1, -1, -1},
+                {-1, -1, -1, -1}, {-1, -1, -1, -1}
             };
 
             // the threshold map for each bayer level
@@ -145,8 +148,15 @@ Shader "Hidden/Dithering"
 
                 // swapping the colors out based on the greyscale
                 // all the colors should have the same val so ill just be using r channel
-                float colorIncrementer = 1.0 /  _PaletteColors.Length;
+                // using paletteColorCounter to see how many palette colors we actually have
+                float paletteColorCounter = 0;
+                while (paletteColorCounter < _PaletteColors.Length) {
+                    if (_PaletteColors[paletteColorCounter][0] != -1) {paletteColorCounter += 1;}
+                    else {break;}
+                }
+                float colorIncrementer = 1.0 /  paletteColorCounter;
 
+                // technically should also check that # of colors in each channel = # palette colors, but shouldnt be of any actual harm
                 int colorChosen = 0;
                 while (output.r > colorIncrementer) {
                     colorChosen += 1;
