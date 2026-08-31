@@ -231,9 +231,9 @@ MonoBehaviour:
   dithering: {fileID: 4800000, guid: 82e266839aa795849898ad18519599bb, type: 3}
   noiseSpread: 0.25
   bayerLevel: 1
-  redColorRange: 4
-  greenColorRange: 4
-  blueColorRange: 4
+  redColorRange: 6
+  greenColorRange: 6
+  blueColorRange: 6
   paletteSwap: 1
   paletteColors:
   - {r: 0.1254902, g: 0.15294118, b: 0.09803922, a: 0}
