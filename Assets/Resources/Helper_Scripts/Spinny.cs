@@ -5,23 +5,24 @@ using UnityEngine;
 public class Spinny : MonoBehaviour
 {
     public float spinSpeed = 0.05f;
-    private GameObject currentGameObject;
+    private Transform currentTransform;
     
     // Start is called before the first frame update
     void Start()
     {
-        currentGameObject = this.gameObject;    
+        currentTransform = this.gameObject.transform;    
     }
 
     // Update is called once per frame
     void Update()
     {
-        float newRotation = currentGameObject.transform.eulerAngles.y + spinSpeed;
+        float newRotation = currentTransform.eulerAngles.y + spinSpeed;
         Mathf.Repeat(newRotation, 360);
-        currentGameObject.transform.eulerAngles = new Vector3(
-            currentGameObject.transform.eulerAngles.x,
+
+        currentTransform.eulerAngles = new Vector3(
+            currentTransform.eulerAngles.x,
             newRotation,
-            currentGameObject.transform.eulerAngles.z
+            currentTransform.eulerAngles.z
         );
     }
 }
