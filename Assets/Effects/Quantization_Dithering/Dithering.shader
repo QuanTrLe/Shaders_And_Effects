@@ -163,6 +163,8 @@ Shader "Hidden/Dithering"
                     output.r -= colorIncrementer;
                 }
 
+                // avoid cases where color is white and colorChosen is counter + 1 (lead to -1 and black color)
+                colorChosen = clamp(colorChosen, 0, paletteColorCounter - 1);
                 output.rgb = _PaletteColors[colorChosen].rgb;
 
                 return output;
