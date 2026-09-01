@@ -40,6 +40,9 @@ Shader "Hidden/Dithering"
                 {-1, -1, -1, -1}, {-1, -1, -1, -1}
             };
 
+            // sharpen effect for pre/post dither
+            float _SharpenAmount;
+
             // the threshold map for each bayer level
             static const int bayer2[2][2] = {
                 {0, 2},

@@ -30,6 +30,11 @@ public class Dithering : MonoBehaviour
     public int downscaleSteps;
     private RenderTexture[] downscaleTextures;
 
+    // sharpening details
+    public bool sharpen = false;
+    [Range(1.0f, 5.0f)]
+    public float sharpenAmount = 1.0f;
+
 
     // Start is called before the first frame update
     void OnEnable()
