@@ -183,8 +183,17 @@ Shader "Hidden/Dithering"
             #pragma fragment fp
             
             fixed4 fp(v2f i) : SV_Target {
+                float3 right = _MainTex.Sample(point_clamp_sampler, i.uv + float2(_MainTex_TexelSize.x, 0)).rgb;
+                float3 left = _MainTex.Sample(point_clamp_sampler, i.uv + float2(-_MainTex_TexelSize.x, 0)).rgb;
+                float3 up = _MainTex.Sample(point_clamp_sampler, i.uv + float2(0, _MainTex_TexelSize.y)).rgb;
+                float3 down = _MainTex.Sample(point_clamp_sampler, i.uv + float2(0, -_MainTex_TexelSize.y)).rgb;
+
+                float3 neighborValue = right + left + up + down;
+                neighborValue = neighborValue * -1 * _SharpenAmount; 
+
                 float4 col = _MainTex.Sample(point_clamp_sampler, i.uv);
-                col.rgb = 1 - col.rgb; 
+                float3 centerValue = (col.rgb * _SharpenAmount * 4);
+                col.rgb = centerValue + neighborValue; 
                 return col;
             }
 
