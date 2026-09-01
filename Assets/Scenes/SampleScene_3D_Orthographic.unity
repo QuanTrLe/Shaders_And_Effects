@@ -244,6 +244,8 @@ MonoBehaviour:
   - {r: 0.92941177, g: 0.92941177, b: 0.8745098, a: 0}
   downscale: 1
   downscaleSteps: 1
+  sharpen: 1
+  sharpenAmount: 1
 --- !u!1001 &452978103
 PrefabInstance:
   m_ObjectHideFlags: 0

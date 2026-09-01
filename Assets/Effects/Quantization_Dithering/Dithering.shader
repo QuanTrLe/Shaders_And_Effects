@@ -176,6 +176,21 @@ Shader "Hidden/Dithering"
             ENDCG
         }
 
+        // Sharpen Pass
+        Pass {
+            CGPROGRAM
+            #pragma vertex vp
+            #pragma fragment fp
+            
+            fixed4 fp(v2f i) : SV_Target {
+                float4 col = _MainTex.Sample(point_clamp_sampler, i.uv);
+                col.rgb = 1 - col.rgb; 
+                return col;
+            }
+
+            ENDCG
+        }
+
         // GPU Downscaling Pass
         // Pass {
         //     CGPROGRAM
