@@ -188,11 +188,11 @@ Shader "Hidden/Dithering"
                 float3 up = _MainTex.Sample(point_clamp_sampler, i.uv + float2(0, _MainTex_TexelSize.y)).rgb;
                 float3 down = _MainTex.Sample(point_clamp_sampler, i.uv + float2(0, -_MainTex_TexelSize.y)).rgb;
 
-                float3 neighborValue = (right + left + up + down) * -_SharpenAmount / 4.0f; 
+                float3 neighborValue = (right + left + up + down) * _SharpenAmount * -1.0f; 
 
                 float4 col = _MainTex.Sample(point_clamp_sampler, i.uv);
-                float3 centerValue = (col.rgb * _SharpenAmount * 4);
-                col.rgb = col.rgb + centerValue + neighborValue; 
+                float3 centerValue = (col.rgb * _SharpenAmount * 5);
+                col.rgb = centerValue + neighborValue; 
                 // col.rgb = 1 - col.rgb;
                 return col;
             }
