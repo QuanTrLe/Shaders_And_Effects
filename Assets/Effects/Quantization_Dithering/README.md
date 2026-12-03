@@ -15,6 +15,8 @@ In the project, we're defining the amount of times we downscale with the variabl
 ### Dithering
 The dithering that is used in this project is [Bayer Dithering / Ordered Dithering](https://en.wikipedia.org/wiki/Ordered_dithering). There are 3 levels of the dithering map included, 2x2, 4x4, and 8x8. You can try changing it with the variable bayerLevel, which is set at 4x4 (or 1 and the other two options being 0 and 2) for being a middle of the road option. As for which map to use, I believe it's best for each case and what feeling you are going for, the 2x2 tend to lead to harsher / more accentuated colors since you are doing less dithering and thus less tones. Meanwhile, the 8x8 is better at preserving details and natural shades but it might be too detailed for what you want it to look like.
 
+The dithering is done by getting the on screen position of the pixel (multiplying the x and y of the uv with the screen width and height). After that, we get the bayer value for that position (can technically be calculated runtime but this is stored beforehand). The normalized value (in the range of -0.5 to 0.5) is the noise that's added to the pixel value. For this we can multiply it by a spread value, which controls how much the noise spreads the color. This may also somewaht affect the brightness due to the effects between smaller and bigger maps discussed above.
+
 
 
 ### Palette Swapping
