@@ -17,7 +17,7 @@ The dithering that is used in this project is [Bayer Dithering / Ordered Ditheri
 
 The dithering is done by getting the on screen position of the pixel (multiplying the x and y of the uv with the screen width and height). After that, we get the bayer value for that position (can technically be calculated runtime but this is stored beforehand). The normalized value (in the range of -0.5 to 0.5) is the noise that's added to the pixel value. For this we can multiply it by a spread value, which controls how much the noise spreads the color. This may also somewaht affect the brightness due to the effects between smaller and bigger maps discussed above.
 
-
+The color of the pixel is then decided by the floor of noise added pixel color * (number of colors - 1) + 0.5 divided by (number of colors - 1). This essentially makes the pixel change into the nearest neighboring color. For example, in a case where we have 2 colors (black and white), then all pixel color values >= 0.5 will turn white and the others will turn black. As for the amount of colors in total, its the amount of colors in each channel (rgb) multiplied with each other. For example, if we have 2 colors in each channel then the total amount would be 8. Currently the amount of colors available in each channel can be set with a slider, with the default being 6 since that's how many colors I had for the palette for the palette swapping in the next section.
 
 ### Palette Swapping
 
