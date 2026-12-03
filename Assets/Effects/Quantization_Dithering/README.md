@@ -13,6 +13,9 @@ This step is done with the intention to accentuate the pixels, as a base for dit
 In the project, we're defining the amount of times we downscale with the variable downscaleSteps, each step being a downscale of 2x. For example, to downscale 4 times, we can go from 1028x1028 down to 514x514 to 257x257 and back up again. The command used is Graphics.Blit and a loop is ran two times the amount of the downscaleSteps, the first half is to downscale and the second half is to upscale back to the original resolution.
 
 ### Dithering
+The dithering that is used in this project is [Bayer Dithering / Ordered Dithering](https://en.wikipedia.org/wiki/Ordered_dithering). There are 3 levels of the dithering map included, 2x2, 4x4, and 8x8. You can try changing it with the variable bayerLevel, which is set at 4x4 (or 1 and the other two options being 0 and 2) for being a middle of the road option. As for which map to use, I believe it's best for each case and what feeling you are going for, the 2x2 tend to lead to harsher / more accentuated colors since you are doing less dithering and thus less tones. Meanwhile, the 8x8 is better at preserving details and natural shades but it might be too detailed for what you want it to look like.
+
+
 
 ### Palette Swapping
 
