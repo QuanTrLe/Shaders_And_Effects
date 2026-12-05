@@ -32,4 +32,4 @@ Sharpening is an extra effect added on the first pass in order to preserve detai
 
 ## Reflection and Improvements
 
-Overall I feel quite happy with my performance and process in making this shader. That said, I still need to revise and make it so that you can turn off dithering to see only the downscale effect, make sure that the sharpening pass is before the pixel filter (both the dither and downscale), and add images of the outputs into the readme as well.
+Overall I feel quite happy with my performance and process in making this shader. That said, I still need to revise and make it so that you can turn off dithering to see only the downscale effect, and add images of the outputs into the readme as well.

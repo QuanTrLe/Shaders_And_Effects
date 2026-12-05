@@ -60,7 +60,14 @@ public class Dithering : MonoBehaviour
         int height = source.height;
         RenderTexture currentSource = source;
 
-
+        // if we are sharpening before dithering
+        RenderTexture sharpenPass = RenderTexture.GetTemporary(source.width, source.height, 0, source.format);
+        if (sharpen)
+        {
+            Graphics.Blit(currentSource, sharpenPass, ditheringMat, 2);
+            currentSource = sharpenPass;
+        }
+        
         // if we are downscaling
         if (downscale)
         {
@@ -88,14 +95,6 @@ public class Dithering : MonoBehaviour
             {
                 RenderTexture.ReleaseTemporary(downscaleTextures[i]);
             }
-        }
-
-        // if we are sharpening before dithering
-        RenderTexture sharpenPass = RenderTexture.GetTemporary(source.width, source.height, 0, source.format);
-        if (sharpen)
-        {
-            Graphics.Blit(currentSource, sharpenPass, ditheringMat, 2);
-            currentSource = sharpenPass;
         }
 
         // dithering itself
