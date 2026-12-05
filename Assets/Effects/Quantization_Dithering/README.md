@@ -15,7 +15,7 @@ In the project, we're defining the amount of times we downscale with the variabl
 ### Dithering
 The dithering that is used in this project is [Bayer Dithering / Ordered Dithering](https://en.wikipedia.org/wiki/Ordered_dithering). There are 3 levels of the dithering map included, 2x2, 4x4, and 8x8. You can try changing it with the variable bayerLevel, which is set at 4x4 (or 1 and the other two options being 0 and 2) for being a middle of the road option. As for which map to use, I believe it's best for each case and what feeling you are going for, the 2x2 tend to lead to harsher / more accentuated colors since you are doing less dithering and thus less tones. Meanwhile, the 8x8 is better at preserving details and natural shades but it might be too detailed for what you want it to look like.
 
-The dithering is done by getting the on screen position of the pixel (multiplying the x and y of the uv with the screen width and height). After that, we get the bayer value for that position (can technically be calculated runtime but this is stored beforehand). The normalized value (in the range of -0.5 to 0.5) is the noise that's added to the pixel value. For this we can multiply it by a spread value, which controls how much the noise spreads the color. This may also somewaht affect the brightness due to the effects between smaller and bigger maps discussed above.
+The dithering is done by getting the on screen position of the pixel (multiplying the x and y of the uv with the screen width and height). After that, we get the bayer value for that position (can technically be calculated runtime but this is stored beforehand). The normalized value (in the range of -0.5 to 0.5) is the noise that's added to the pixel value. For this we can multiply it by a spread value, which controls how much the noise spreads the color. This may also somewhat affect the brightness due to the effects between smaller and bigger maps discussed above.
 
 The color of the pixel is then decided by the floor of noise added pixel color * (number of colors - 1) + 0.5 divided by (number of colors - 1). This essentially makes the pixel change into the nearest neighboring color. For example, in a case where we have 2 colors (black and white), then all pixel color values >= 0.5 will turn white and the others will turn black. As for the amount of colors in total, its the amount of colors in each channel (rgb) multiplied with each other. For example, if we have 2 colors in each channel then the total amount would be 8. Currently the amount of colors available in each channel can be set with a slider, with the default being 6 since that's how many colors I had for the palette for the palette swapping in the next section, leading to a total of 216 colors possible.
 
@@ -25,9 +25,13 @@ The palette / color swapping is done specifically using the greyscale value of t
 
 This approach technically works for any amount of colors you want to add or use in your color palette. Currently, the implementation of the palette swapping customization in this project only allows for up to 8 colors in the palette maximum, with the palette being able to be set on runtime. The array of palette colros is set every image render and the shader then calculates how many colors are actually set (maximum of 8), and will start swapping the pixels afterwards. The greyscale value of the pixel is accordingly calculated and the appropriate color is chosen (by iterating from the lowest value color up). However, for better performance, it is better to move the calculation of how many colors there are in the palette swapping array out of the runtime instead. The colors in the palette is available for changing in the editor using the paletteColors array.  
 
-
 ### Sharpening
 
+Sharpenign is an extra effect added on the final pass in order to preserve details in especially detail busy scenes. The effect and the way to achieve it is a simple sharpening kernel and a pass. Currently there isnt a visually busy scene like a grass field in this project compilation yet, but the effect should be clear enough even with the 3D model of Snake itself. 
+
+However, a concern is that I made the sharpening pass happen before the dither pass itself, which lead to quite a difference in the outcome dependiong on if you sharpen or not. This shouldn't be the case I believe.
 
 
 ## Reflection and Improvements
+
+Overall I feel quite happy with my performance and process in making this shader. That said, I still need to revise and check about the sharpening pass order issue, make it so that you can turn off dithering to see only the downscale effect, and add images of the outputs into the readme as well.
