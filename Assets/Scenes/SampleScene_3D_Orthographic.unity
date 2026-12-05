@@ -228,13 +228,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86f6a563a1f4103478ad71ef0c0f78fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  enableDither: 1
   dithering: {fileID: 4800000, guid: 82e266839aa795849898ad18519599bb, type: 3}
   noiseSpread: 0.25
   bayerLevel: 1
   redColorRange: 6
   greenColorRange: 6
   blueColorRange: 6
-  paletteSwap: 0
+  paletteSwap: 1
   paletteColors:
   - {r: 0.1254902, g: 0.15294118, b: 0.09803922, a: 0}
   - {r: 0.22745098, g: 0.34901962, b: 0.1764706, a: 0}
@@ -244,7 +245,7 @@ MonoBehaviour:
   - {r: 0.92941177, g: 0.92941177, b: 0.8745098, a: 0}
   downscale: 1
   downscaleSteps: 1
-  sharpen: 0
+  sharpen: 1
   sharpenAmount: 1
 --- !u!1001 &452978103
 PrefabInstance:

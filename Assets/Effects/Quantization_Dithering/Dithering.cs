@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 public class Dithering : MonoBehaviour
 {
+    public bool enableDither = true;
     public Shader dithering;
     private Material ditheringMat;
 
@@ -67,7 +68,7 @@ public class Dithering : MonoBehaviour
             Graphics.Blit(currentSource, sharpenPass, ditheringMat, 2);
             currentSource = sharpenPass;
         }
-        
+
         // if we are downscaling
         if (downscale)
         {
@@ -99,30 +100,33 @@ public class Dithering : MonoBehaviour
 
         // dithering itself
         RenderTexture ditherPass = RenderTexture.GetTemporary(source.width, source.height, 0, source.format);
-        if (!paletteSwap)
+        if (enableDither)
         {
-            Graphics.Blit(currentSource, ditherPass, ditheringMat, 0); // normal dithering 
-        }
-        else
-        {
-            // have to do this bc no implicit cast between Color and float4
-            Vector4[] paletteArray = new Vector4[8]
+            if (!paletteSwap)
             {
-                new Vector4(-1, -1, -1, -1), new Vector4(-1, -1, -1, -1),
-                new Vector4(-1, -1, -1, -1), new Vector4(-1, -1, -1, -1),
-                new Vector4(-1, -1, -1, -1), new Vector4(-1, -1, -1, -1),
-                new Vector4(-1, -1, -1, -1), new Vector4(-1, -1, -1, -1)
-            }; 
-            // any remaining unset element will be signifier to stop for shader
-            for (int i = 0; i < paletteColors.Length; ++i) 
-            {
-                paletteArray[i] = paletteColors[i];
+                Graphics.Blit(currentSource, ditherPass, ditheringMat, 0); // normal dithering 
             }
+            else
+            {
+                // have to do this bc no implicit cast between Color and float4
+                Vector4[] paletteArray = new Vector4[8]
+                {
+                    new Vector4(-1, -1, -1, -1), new Vector4(-1, -1, -1, -1),
+                    new Vector4(-1, -1, -1, -1), new Vector4(-1, -1, -1, -1),
+                    new Vector4(-1, -1, -1, -1), new Vector4(-1, -1, -1, -1),
+                    new Vector4(-1, -1, -1, -1), new Vector4(-1, -1, -1, -1)
+                }; 
+                // any remaining unset element will be signifier to stop for shader
+                for (int i = 0; i < paletteColors.Length; ++i) 
+                {
+                    paletteArray[i] = paletteColors[i];
+                }
 
-            ditheringMat.SetVectorArray("_PaletteColors", paletteArray);
-            Graphics.Blit(currentSource, ditherPass, ditheringMat, 1); // grey scale and dither with color palette 
+                ditheringMat.SetVectorArray("_PaletteColors", paletteArray);
+                Graphics.Blit(currentSource, ditherPass, ditheringMat, 1); // grey scale and dither with color palette 
+            }
+            currentSource = ditherPass;
         }
-        currentSource = ditherPass;
 
         // transfer everything to destination
         Graphics.Blit(currentSource, destination);
