@@ -25,6 +25,8 @@ The dithering is done by getting the on screen position of the pixel (multiplyin
 
 The color of the pixel is then decided by the floor of noise added pixel color * (number of colors - 1) + 0.5 divided by (number of colors - 1). This essentially makes the pixel change into the nearest neighboring color. For example, in a case where we have 2 colors (black and white), then all pixel color values >= 0.5 will turn white and the others will turn black. As for the amount of colors in total, its the amount of colors in each channel (rgb) multiplied with each other. For example, if we have 2 colors in each channel then the total amount would be 8. Currently the amount of colors available in each channel can be set with a slider, with the default being 6 since that's how many colors I had for the palette for the palette swapping in the next section, leading to a total of 216 colors possible.
 
+![alt_text][dither_snake]
+
 ### Palette Swapping
 
 The palette / color swapping is done specifically using the greyscale value of the pixel. If you have a greyscale value, then the value of the pixel would go from 0 to 1, a range that could be divided into sections of colors substituted in. Take for example, if you have a 4 color palette going from dark to light, you can have the first color be equivalent to pixel greyscale values of 0 - 0.25, the second color with 0.25 - 0.5, the third color with 0.5 - 0.75, and the final color of course being 0.75 - 1.
@@ -35,6 +37,8 @@ This approach technically works for any amount of colors you want to add or use 
 
 Sharpening is an extra effect added on the first pass in order to preserve details in especially detail busy scenes. The effect and the way to achieve it is a simple sharpening kernel and a pass. Currently there isnt a visually busy scene like a grass field in this project compilation yet, but the effect should be clear enough even with the 3D model of Snake itself. The sharpening strength is also changeable on runtime using the editor, but I've let it as 1 as is to avoid interferring with the brightness of the surrounding scene / background as well.
 
+![alt_text][complete_filter_snake]
+
 
 ## Reflection and Improvements
 
@@ -43,3 +47,4 @@ Overall I feel quite happy with my performance and process in making this shader
 [unfiltered_model_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/unfiltered_model_snake.png
 [complete_filter_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/complete_filter_snake.png
 [downsample_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/downsample_snake.png
+[dither_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/dither_snake.png
