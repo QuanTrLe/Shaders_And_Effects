@@ -7,6 +7,9 @@ The order of passes are: Sharpening --> Downsampling --> Dithering --> Color Pal
 
 The shader itself runs decently well, but it was implemented mainly for learning and as such should not be used in a production fully without further optimizations. The shader was also done mainly using [Acerola's video](https://youtu.be/8wOUe32Pt-E) explaination of the effect and the reasoning.
 
+![alt_text][unfiltered_snake_model]
+![alt_text][complete_filter_snake_output]
+
 ## Overview of Workings
 
 ### Downscaling
@@ -35,3 +38,6 @@ Sharpening is an extra effect added on the first pass in order to preserve detai
 ## Reflection and Improvements
 
 Overall I feel quite happy with my performance and process in making this shader. That said, I still need to revise and add images of the outputs into the readme as well. Oh yeah I also need to beautify the md a bit too.
+
+[unfiltered_snake_model]: https://github.com/QuanTrLe/Shaders_And_Effects/tree/main/Assets/Effects/Quantization_Dithering/Images/unfiltered_snake_model.png
+[complete_filter_snake_output]: https://github.com/QuanTrLe/Shaders_And_Effects/tree/main/Assets/Effects/Quantization_Dithering/Images/complete_filter_snake_output.png
