@@ -39,5 +39,5 @@ Sharpening is an extra effect added on the first pass in order to preserve detai
 
 Overall I feel quite happy with my performance and process in making this shader. That said, I still need to revise and add images of the outputs into the readme as well. Oh yeah I also need to beautify the md a bit too.
 
-[unfiltered_snake_model]: https://github.com/QuanTrLe/Shaders_And_Effects/tree/main/Assets/Effects/Quantization_Dithering/Images/unfiltered_snake_model.png
-[complete_filter_snake_output]: https://github.com/QuanTrLe/Shaders_And_Effects/tree/main/Assets/Effects/Quantization_Dithering/Images/complete_filter_snake_output.png
+[unfiltered_snake_model]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/unfiltered_snake_model.png
+[complete_filter_snake_output]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/complete_filter_snake_output.png
