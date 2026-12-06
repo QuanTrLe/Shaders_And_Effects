@@ -7,7 +7,7 @@ The order of passes are: Sharpening --> Downsampling --> Dithering --> Color Pal
 
 The shader itself runs decently well, but it was implemented mainly for learning and as such should not be used in a production fully without further optimizations. The shader was also done mainly using [Acerola's video](https://youtu.be/8wOUe32Pt-E) explaination of the effect and the reasoning.
 
-![alt_text][unfiltered_snake_model]![alt_text][complete_filter_snake_output]
+![alt_text][unfiltered_model_snake]![alt_text][complete_filter_snake]
 
 ## Overview of Workings
 
@@ -16,7 +16,9 @@ This step is done with the intention to accentuate the pixels, as a base for dit
 
 In the project, we're defining the amount of times we downscale with the variable downscaleSteps, each step being a downscale of 2x. For example, to downscale 4 times, we can go from 1028x1028 down to 514x514 to 257x257 and back up again. The command used is Graphics.Blit and a loop is ran two times the amount of the downscaleSteps, the first half is to downscale and the second half is to upscale back to the original resolution.
 
-![alt_text][downsample_pass_snake_output]
+![alt_text][downsample_2_snake]
+![alt_text][downsample_4_snake]
+![alt_text][downsample_8_snake]
 
 ### Dithering
 The dithering that is used in this project is [Bayer Dithering / Ordered Dithering](https://en.wikipedia.org/wiki/Ordered_dithering). There are 3 levels of the dithering map included, 2x2, 4x4, and 8x8. You can try changing it with the variable bayerLevel, which is set at 4x4 (or 1 and the other two options being 0 and 2) for being a middle of the road option. As for which map to use, I believe it's best for each case and what feeling you are going for, the 2x2 tend to lead to harsher / more accentuated colors since you are doing less dithering and thus less tones. Meanwhile, the 8x8 is better at preserving details and natural shades but it might be too detailed for what you want it to look like.
@@ -38,8 +40,10 @@ Sharpening is an extra effect added on the first pass in order to preserve detai
 
 ## Reflection and Improvements
 
-Overall I feel quite happy with my performance and process in making this shader. That said, I still need to revise and add images of the outputs into the readme as well. Oh yeah I also need to beautify the md a bit too.
+Overall I feel quite happy with my performance and process in making this shader. That said, I still need to revise and add images of the outputs into the readme as well. Oh yeah I also need to beautify the md a bit too, as well as label the images properly instead of jsut saying alt text.
 
-[unfiltered_snake_model]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/unfiltered_snake_model.png
-[complete_filter_snake_output]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/complete_filter_snake_output.png
-[downsample_pass_snake_output]: 
+[unfiltered_model_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/unfiltered_model_snake.png
+[complete_filter_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/complete_filter_snake.png
+[downsample_2_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/downsample_2_snake.png
+[downsample_4_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/downsample_4_snake.png
+[downsample_8_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/downsample_8_snake.png
