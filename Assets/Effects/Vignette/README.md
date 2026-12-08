@@ -1,4 +1,4 @@
-# Kuwahara_Filter
+# Vignette
 
 ## Summary
 

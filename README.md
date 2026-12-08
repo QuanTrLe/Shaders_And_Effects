@@ -19,8 +19,13 @@ This effect is meant to take a scene / 3D model and apply Bayer dithering for a 
 
 ## Vignette
 
-Finished, still need to write the readme for this.
+Vignette is to create a gradiation towards black / darker colors around the edge of the screen, or the more you go from the center of the screen. The current implementation supports changing the parameters of the effect: intensity, roundness and smoothness (both of which affects the vignette shape), the color, and the offset of the vignette. 
+
+![unfiltered view][unfiltered_vignette_view]
+![vignette applied view][vignette_view]
 
 
 [unfiltered_model_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/unfiltered_model_snake.png "unfiltered view of model (Solid Snake)"
 [complete_filter_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/complete_filter_snake.png "model after the shader is applied"
+[unfiltered_vignette_view]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Vignette/Images/unfiltered_view.png "unfiltered scene view"
+[vignette_view]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Vignette/Images/vignette_view.png "scene view with vignette applied"
