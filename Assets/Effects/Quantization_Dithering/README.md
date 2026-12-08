@@ -40,15 +40,15 @@ This approach technically works for any amount of colors you want to add or use 
 
 Sharpening is an extra effect added on the first pass in order to preserve details in especially detail busy scenes. The effect and the way to achieve it is a simple sharpening kernel and a pass. Currently there isnt a visually busy scene like a grass field in this project compilation yet, but the effect should be clear enough even with the 3D model of Snake itself. The sharpening strength is also changeable on runtime using the editor, but I've let it as 1 as is to avoid interferring with the brightness of the surrounding scene / background as well.
 
-![model when sharpening is done as a first pass in the shader][complete_filter_snake]
+![model with sharpening as first pass of filter][complete_filter_snake]
 
 
 ## Reflection and Improvements
 
 Overall I feel quite happy with my performance and process in making this shader. That said, I still need to revise and add images of the outputs into the readme as well. Oh yeah I also need to beautify the md a bit too, as well as label the images properly instead of jsut saying alt text.
 
-[unfiltered_model_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/unfiltered_model_snake.png
-[complete_filter_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/complete_filter_snake.png
-[downsample_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/downsample_snake.png
-[dither_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/dither_snake.png
-[palette_swap_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/palette_swap_snake.png
+[unfiltered_model_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/unfiltered_model_snake.png "unfiltered view of model"
+[complete_filter_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/complete_filter_snake.png "model after the shader is applied"
+[downsample_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/downsample_snake.png "model after being downsampled using the GPU (point filter), with resolution reductions of 2x, 4x, 8x"
+[dither_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/dither_snake.png "model after being dithered with 2x downsampling, with bayer maps of 2x2, 4x4, 8x8"
+[palette_swap_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/palette_swap_snake.png "model with color swap after downsampled by 2x and dithered using the 4x4 map"
