@@ -1,2 +1,26 @@
 # Shaders_And_Effects
-My repo for learning and implementation of shader effects, mainly post-processing and other topics in the future.
+
+This repo is a collection of my shader effects and graphics programming projects that I've created / been creating. This is done with the desire to learn more about graphics programming, shader programming, GPU performance, and parallel programming in some cases. Most of these are inspired by [Acerola](https://www.youtube.com/@Acerola_t) and his videos are also where I got my explaination to program and make these effects.
+
+## Chromatic Abberation
+
+Finished, still need to write the readme for this.
+
+## Kuwahara Filter
+
+Finished, still need to write the readme for this.
+
+## Quantization Dithering
+
+This effect is meant to take a scene / 3D model and apply Bayer dithering for a pixel art look. The shader itself actually includes a dithering pass, a downsample pass, and the dithering itself, with the option to swap the color palette.
+
+![unfiltered view of model][unfiltered_model_snake]
+![model after the shader is applied][complete_filter_snake]
+
+## Vignette
+
+Finished, still need to write the readme for this.
+
+
+[unfiltered_model_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/unfiltered_model_snake.png
+[complete_filter_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/complete_filter_snake.png

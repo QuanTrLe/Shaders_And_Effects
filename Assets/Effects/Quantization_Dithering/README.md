@@ -7,7 +7,8 @@ The order of passes are: Sharpening --> Downsampling --> Dithering --> Color Pal
 
 The shader itself runs decently well, but it was implemented mainly for learning and as such should not be used in a production fully without further optimizations. The shader was also done mainly using [Acerola's video](https://youtu.be/8wOUe32Pt-E) explaination of the effect and the reasoning.
 
-![alt_text][unfiltered_model_snake]![alt_text][complete_filter_snake]
+![alt_text][unfiltered_model_snake]
+![alt_text][complete_filter_snake]
 
 ## Overview of Workings
 
