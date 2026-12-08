@@ -7,7 +7,7 @@ The order of passes are: Sharpening --> Downsampling --> Dithering --> Color Pal
 
 The shader itself runs decently well, but it was implemented mainly for learning and as such should not be used in a production fully without further optimizations. The shader was also done mainly using [Acerola's video](https://youtu.be/8wOUe32Pt-E) explaination of the effect and the reasoning.
 
-![unfiltered view of model][unfiltered_model_snake]
+![unfiltered view of model (Solid Snake)][unfiltered_model_snake]
 ![model after the shader is applied][complete_filter_snake]
 
 ## Overview of Workings
@@ -47,7 +47,7 @@ Sharpening is an extra effect added on the first pass in order to preserve detai
 
 Overall I feel quite happy with my performance and process in making this shader. That said, I still need to revise and add images of the outputs into the readme as well. Oh yeah I also need to beautify the md a bit too, as well as label the images properly instead of jsut saying alt text.
 
-[unfiltered_model_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/unfiltered_model_snake.png "unfiltered view of model"
+[unfiltered_model_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/unfiltered_model_snake.png "unfiltered view of model (Solid Snake)"
 [complete_filter_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/complete_filter_snake.png "model after the shader is applied"
 [downsample_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/downsample_snake.png "model after being downsampled using the GPU (point filter), with resolution reductions of 2x, 4x, 8x"
 [dither_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/dither_snake.png "model after being dithered with 2x downsampling, with bayer maps of 2x2, 4x4, 8x8"

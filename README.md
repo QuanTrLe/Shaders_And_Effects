@@ -15,12 +15,12 @@ Finished, still need to write the readme for this.
 This effect is meant to take a scene / 3D model and apply Bayer dithering for a pixel art look. The shader itself actually includes a dithering pass, a downsample pass, and the dithering itself, with the option to swap the color palette.
 
 ![unfiltered view of model (Solid Snake)][unfiltered_model_snake]
-![model (Solid Snake) after the shader is applied][complete_filter_snake]
+![model after the shader is applied][complete_filter_snake]
 
 ## Vignette
 
 Finished, still need to write the readme for this.
 
 
-[unfiltered_model_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/unfiltered_model_snake.png
-[complete_filter_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/complete_filter_snake.png
+[unfiltered_model_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/unfiltered_model_snake.png "unfiltered view of model (Solid Snake)"
+[complete_filter_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/complete_filter_snake.png "model after the shader is applied"
