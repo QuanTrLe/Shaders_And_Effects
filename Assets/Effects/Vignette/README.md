@@ -16,6 +16,9 @@ What's described above would lead to a pretty satisfactory basic version of the 
 
 ## Reflection and Improvements
 
+This project was just something I wanted to do because it was quick to do, since it is a pretty simple and straightforward algorithm, and it was, before I started adding in variables for further customization. The basic effect of the shader, where you only needed to get the distance and make that into the vignette strength, I was able to do, but for the customization of roundness, that was where I needed to look at Acerola's code. 
+
+All in all, I'm glad I did this since not only it was a pretty quick and fun project, but also because it poked at one of my main weakness currently at the time of writing, which is the conceptualization of the effect / math behind it and programming said math. This is either partly due to my experience or partly due to my lacking math skills, either of which I'm just gonna be working on to improve anyway lol. 
 
 [unfiltered_vignette_view]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Vignette/Images/unfiltered_view.png "unfiltered scene view"
 [vignette_view]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Vignette/Images/vignette_view.png "scene view with vignette applied"
