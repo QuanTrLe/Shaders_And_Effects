@@ -52,7 +52,7 @@ Shader "Hidden/Chromatic_Abberation"
                 position += 0.5f;
 
                 float2 d = position - 0.5f;
-                float intensity = saturate(pow(abs(length(position - 0.5f)), _Hardness)) * _Intensity;
+                float intensity = saturate(pow(abs(length(d)), _Hardness)) * _Intensity;
 
                 // based on the offset, make new uv for each color channel
                 // use texelsize so that when you adjust the color offset it changes at a reasonable rate
