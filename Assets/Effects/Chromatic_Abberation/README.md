@@ -5,6 +5,8 @@ This shader is meant to emulate the chromatic abberation effect that happens on 
 
 This project I made shifts the color using the rgb channels specifically, and was done based on the [chromatic abberation wiki](https://en.wikipedia.org/wiki/Chromatic_aberration), [an Acerola's short](https://youtube.com/shorts/mWUjGaduj4o), and I also looked at [his version on github](https://github.com/GarrettGunnell/Post-Processing/tree/main/Assets/Chromatic%20Aberration) afterwards to add any details I missed / could improve on. 
 
+![chromatic_abberation_output_1][ca_output_1]
+![chromatic_abberation_output_2][ca_output_2]
 
 ## Overview of Workings
 
@@ -19,3 +21,6 @@ This project was simila to vignette, where it was a fun and quick project to do.
 Also, another glaring part in this project is only being able to shift the color offset by both x and y, which I'm not entirely sure how realistic that is, and is something that I need to recheck.
 
 Still, I'm glad that I've done this project and I'll return to reappraise my comprehension of the math, as well as the x and y offset issue. 
+
+[ca_output_1]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Chromatic_Abberation/Images/ca_output_1.png "Unfiltered scene view and Chromatic Abberation applied"
+[ca_output_2]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Chromatic_Abberation/Images/ca_output_1.png "Chromatic Abberation applied with double intensity, then with double intensity and half hardness"
