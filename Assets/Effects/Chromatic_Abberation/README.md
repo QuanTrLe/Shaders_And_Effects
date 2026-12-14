@@ -8,6 +8,10 @@ This project I made shifts the color using the rgb channels specifically, and wa
 
 ## Overview of Workings
 
-
+The shader works mainly off the uv coordinates of the pixel. By having the offset data of each color channel (set manually from the editor and passed to the shader), we can calculate the red, green, and blue value of the shifted channel and set the current pixel's color data to those channel. The amount of this shift is also calculated using the _MainTex_TexelSize as well for consistency. For example, if the rgb offsets are -2, 3, and 1 correspondingly, then the color value will have the red value of the texel -2x and -2y away, 3 for green, and 1 for blue.   
 
 ## Reflection and Improvements
+
+This project was simila to vignette, where it was a fun and quick project to do. However, also similar to that is that I also had / still have a bit of trouble understanding the math behind the intensity calculations. I understand that it is meant for dropoff distance from the center, but there's something about it I still can't place my hands upon. Also, another glaring part in this project is only being able to shift the color offset by both x and y, which I'm not entirely sure how realistic that is, and is something that I need to recheck.
+
+Still, I'm glad that I've done this project and I'll return to reappraise my comprehension of the math, as well as the x and y offset issue. 
