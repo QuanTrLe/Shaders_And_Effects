@@ -11,7 +11,7 @@ The single pass shader is meant to replicate the chromatic abberation effect tha
 
 ## Kuwahara Filter
 
-Finished, still need to write the readme for this.
+The Kuwahara shader was originally meant to be a denoiser, but with the kernel (both due to the shape and the weight calculation), the algorithm, leads to blocks of solid colors, which while isn't good for denoising, does surprisingly fit for a painterly aesthetic. The project folder includes the original Kuwahara filter version (uses a square kernel and even weighting), the generalized filter (has a circular kernel and gaussian weighting), and the anisotropic version (which has a circular kernel that can stretch depending on the structure tensor and an approximation of the gaussian, which leads to improved performance).  
 
 ![Kuwahara filter Output 1 on model image][kuwahara_output_hair_1]
 ![Kuwahara filter Output 2 on model image][kuwahara_output_hair_2]
