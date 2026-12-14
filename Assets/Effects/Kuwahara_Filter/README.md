@@ -22,5 +22,5 @@ Outside of that, it might be due to my weakness in the math department or my ine
 ![kuwahara_output_mask][kuwahara_output_mask]
 
 [kuwahara_output_hair_1]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Kuwahara_filter/Images/kuwahara_output_hair_1.png "Unfiltered image of hair model and the basic version of the Kuwahara filter applied"
-[kuwahara_output_hair_2]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Chromatic_Abberation/Images/kuwahara_output_hair_2.png "Image with the Generalized Kuwahara filter applied, then the Anisotropic Kuwahara filter version applied"
-[kuwahara_output_mask]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Chromatic_Abberation/Images/kuwahara_output_mask.png "Image from the movie Green Knight (2021) with the 3 Kuwahara filter versions applied"
+[kuwahara_output_hair_2]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Kuwahara_filter/Images/kuwahara_output_hair_2.png "Image with the Generalized Kuwahara filter applied, then the Anisotropic Kuwahara filter version applied"
+[kuwahara_output_mask]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Kuwahara_filter/Images/kuwahara_output_mask.png "Image from the movie Green Knight (2021) with the 3 Kuwahara filter versions applied"
