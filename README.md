@@ -4,7 +4,10 @@ This repo is a collection of my shader effects and graphics programming projects
 
 ## Chromatic Abberation
 
-Finished, still need to write the readme for this.
+The single pass shader is meant to replicate the chromatic abberation effect that happens on cameras with faulty lenses, where all the colors aren't focused into one spot, leading to separation of colors at edges. The version is limited in which direction it allows you to offset the color channel, but allows for changes in intensity, hardness, focal offset, and radius. 
+
+![chromatic_abberation_output_1][ca_output_1]
+![chromatic_abberation_output_2][ca_output_2]
 
 ## Kuwahara Filter
 
@@ -25,7 +28,11 @@ Vignette is to create a gradiation towards black / darker colors around the edge
 ![vignette applied view][vignette_view]
 
 
+[ca_output_1]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Chromatic_Abberation/Images/ca_output_1.png "Unfiltered scene view and Chromatic Abberation applied"
+[ca_output_2]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Chromatic_Abberation/Images/ca_output_1.png "Chromatic Abberation applied with double intensity, then with double intensity and half hardness"
+
 [unfiltered_model_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/unfiltered_model_snake.png "unfiltered view of model (Solid Snake)"
 [complete_filter_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/complete_filter_snake.png "model after the shader is applied"
+
 [unfiltered_vignette_view]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Vignette/Images/unfiltered_view.png "unfiltered scene view"
 [vignette_view]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Vignette/Images/vignette_view.png "scene view with vignette applied"

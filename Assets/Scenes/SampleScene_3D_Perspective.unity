@@ -229,7 +229,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   chromatic: {fileID: 4800000, guid: c2a5ab1c6640e3645bcce8c9e3e8e79d, type: 3}
-  color_offset: {x: 0, y: 0, z: 0}
+  color_offset: {x: 30, y: -20, z: 17}
   intensity: 1
   hardness: 1
   focal_offset: {x: 0, y: 0}
