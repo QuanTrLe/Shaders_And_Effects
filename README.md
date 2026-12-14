@@ -13,6 +13,9 @@ The single pass shader is meant to replicate the chromatic abberation effect tha
 
 Finished, still need to write the readme for this.
 
+![Kuwahara filter Output 1 on model image][kuwahara_output_hair_1]
+![Kuwahara filter Output 2 on model image][kuwahara_output_hair_2]
+
 ## Quantization Dithering
 
 This effect is meant to take a scene / 3D model and apply Bayer dithering for a pixel art look. The shader itself actually includes a dithering pass, a downsample pass, and the dithering itself, with the option to swap the color palette.
@@ -31,8 +34,11 @@ Vignette is to create a gradiation towards black / darker colors around the edge
 [ca_output_1]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Chromatic_Abberation/Images/ca_output_1.png "Unfiltered scene view and Chromatic Abberation applied"
 [ca_output_2]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Chromatic_Abberation/Images/ca_output_1.png "Chromatic Abberation applied with double intensity, then with double intensity and half hardness"
 
-[unfiltered_model_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/unfiltered_model_snake.png "unfiltered view of model (Solid Snake)"
-[complete_filter_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/complete_filter_snake.png "model after the shader is applied"
+[kuwahara_output_hair_1]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Kuwahara_Filter/Images/kuwahara_output_hair_1.png "Unfiltered image of hair model and the basic version of the Kuwahara filter applied"
+[kuwahara_output_hair_2]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Kuwahara_Filter/Images/kuwahara_output_hair_2.png "Image with the Generalized Kuwahara filter applied, then the Anisotropic Kuwahara filter version applied"
 
 [unfiltered_vignette_view]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Vignette/Images/unfiltered_view.png "unfiltered scene view"
 [vignette_view]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Vignette/Images/vignette_view.png "scene view with vignette applied"
+
+[unfiltered_model_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/unfiltered_model_snake.png "unfiltered view of model (Solid Snake)"
+[complete_filter_snake]: https://github.com/QuanTrLe/Shaders_And_Effects/blob/main/Assets/Effects/Quantization_Dithering/Images/complete_filter_snake.png "model after the shader is applied"
