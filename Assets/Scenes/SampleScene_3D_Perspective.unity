@@ -225,15 +225,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 519420028}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 741fff8e6e7ff9847b2d3e08ff5d63cc, type: 3}
+  m_Script: {fileID: 11500000, guid: 3e05545a374a231498b3181de93dc4e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  chromatic: {fileID: 4800000, guid: c2a5ab1c6640e3645bcce8c9e3e8e79d, type: 3}
-  color_offset: {x: 30, y: -20, z: 17}
-  intensity: 1
-  hardness: 1
-  focal_offset: {x: 0, y: 0}
-  radius: {x: 1, y: 1}
+  cel: {fileID: 4800000, guid: 335827575e330974f816af6454c81e29, type: 3}
 --- !u!1 &635245437
 GameObject:
   m_ObjectHideFlags: 0

@@ -41,7 +41,7 @@ Shader "Hidden/Cel_Shading"
             float4 fp (v2f i) : SV_Target
             {
                 float4 col = tex2D(_MainTex, i.uv);
-                return col;
+                return abs(1 - col);
             }
 
             ENDCG
